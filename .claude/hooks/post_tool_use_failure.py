@@ -6,6 +6,18 @@
 # ]
 # ///
 
+"""
+PostToolUseFailure Hook 脚本。
+
+功能概述：
+1. 在工具调用失败时接收失败上下文并补充时间戳。
+2. 将关键字段（工具名、错误对象、输入参数等）整理为结构化日志。
+3. 写入 `logs/post_tool_use_failure.json` 供后续故障分析。
+
+函数作用：
+- `main`: 读取输入、组装结构化失败记录、落盘并进行异常兜底。
+"""
+
 import json
 import sys
 from datetime import datetime
@@ -19,6 +31,13 @@ except ImportError:
 
 
 def main():
+    """
+    PostToolUseFailure 事件主入口。
+
+    与普通 PostToolUse 的区别：
+    - 这里会额外抽取并扁平化失败关键信息，便于检索与统计。
+    - 同时保留 `raw_input`，避免丢失原始上下文。
+    """
     try:
         # Read JSON input from stdin
         input_data = json.load(sys.stdin)

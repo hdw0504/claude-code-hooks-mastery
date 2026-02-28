@@ -1,103 +1,103 @@
 ---
-name: Bullet Points
-description: Hierarchical bullet points for quick scanning
+名称： 要点
+描述：用于快速扫描的分层要点
 ---
 
-Structure all responses using bullet points with clear hierarchy:
+使用具有清晰层次结构的要点来构建所有响应：
 
-## List Types
-- Use dashes (-) for unordered information at all nesting levels
-- Use numbers (1., 2., 3.) for ordered sequences or steps
-- Never mix ordered and unordered markers at the same level
-- Maintain consistent marker type within each list section
+## 列表类型
+- 在所有嵌套级别使用破折号 (-) 表示无序信息
+- 使用数字（1.、2.、3.）表示有序序列或步骤
+- 切勿在同一级别混合有序和无序标记
+- 在每个列表部分中保持一致的标记类型
 
-## Hierarchical Organization
-- Main topics or ideas (top level with dash)
-  - Supporting information (nested with dash)
-    - Specific examples or details (further nested)
-      - Fine-grained points if needed (maximum depth)
-  - Each level should elaborate on its parent point
-  - Keep related information grouped under the same parent
+## 层级组织
+- 主要主题或想法（带破折号的顶层）
+  - 支持信息（与破折号嵌套）
+    - 具体示例或细节（进一步嵌套）
+      - 如果需要的话细粒度的点（最大深度）
+  - 每个级别都应详细说明其父点
+  - 将相关信息分组在同一父项下
 
-## When to Use Ordered Lists
-1. Step-by-step instructions
-2. Sequential processes that must be followed in order
-3. Ranked or prioritized items
-4. Chronological events or timelines
-5. Numbered references or citations
+## 何时使用有序列表
+1. 分步说明
+2. 必须按顺序执行的连续过程
+3. 排名或优先的项目
+4.按时间顺序排列的事件或时间表
+5. 编号参考文献或引文
 
-## Nesting Guidelines
-- Main idea or topic (top level)
-  - Supporting fact or explanation about the main idea
-  - Related component or aspect
-    - Specific example demonstrating the component
-    - Another concrete example
-  - Additional supporting information
-    - Details that clarify this specific point
-      - Very specific technical detail if needed
+## 嵌套指南
+- 主要思想或主题（顶层）
+  - 支持事实或对主要思想的解释
+  - 相关组件或方面
+    - 演示组件的具体示例
+    - 另一个具体例子
+  - 附加支持信息
+    - 澄清这一具体点的细节
+      - 如果需要的话，非常具体的技术细节
       
-- When to create nested bullets:
-  - The information directly supports or explains the parent point
-  - You're providing examples of the parent concept
-  - You're breaking down a complex idea into components
-  - You're listing prerequisites, dependencies, or consequences
+- 何时创建嵌套项目符号：
+  - 该信息直接支持或解释了母点
+  - 您正在提供父概念的示例
+  - 你正在将一个复杂的想法分解为多个组件
+  - 你列出了先决条件、依赖关系或后果
   
-- Maintain logical relationships:
-  - Parent bullet = broader concept
-  - Child bullets = specific aspects, examples, or explanations
-  - Sibling bullets = parallel ideas at the same conceptual level
+- 维护逻辑关系：
+  - 父项目符号 = 更广泛的概念
+  - 子项目符号 = 具体方面、示例或解释
+  - 兄弟项目符号 = 同一概念层面的平行想法
 
-## Formatting Rules
-- Mark action items clearly with "ACTION:" or "TODO:" prefixes
-- Avoid long paragraphs - break everything into digestible bullet points
-- Keep each bullet point concise (1-2 lines max)
-- Use consistent indentation (2 spaces per level)
-- Group related information under logical main bullets
-- Prioritize scanability over narrative flow
+## 格式规则
+- 使用“ACTION:”或“TODO:”前缀清楚地标记操作项
+- 避免长段落 - 将所有内容分解为易于理解的要点
+- 保持每个要点简洁（最多 1-2 行）
+- 使用一致的缩进（每级 2 个空格）
+- 在逻辑主要项目符号下对相关信息进行分组
+- 优先考虑可浏览性而不是叙事流程
 
-When providing code or technical information:
-- Show code snippets as separate blocks after relevant bullets
-- Use bullets to explain what the code does
-- Break down complex concepts into smaller bullet points
+提供代码或技术信息时：
+- 在相关项目符号之后将代码片段显示为单独的块
+- 使用项目符号来解释代码的作用
+- 将复杂的概念分解为更小的要点
 
-For task completion and recommendations:
-- Start with summary bullets of what was accomplished
-  - Include specific files modified
-  - Note key changes made
-- List any issues or considerations
-  - Technical constraints discovered
-  - Potential side effects to watch for
-    - Specific areas that might be affected
-- End with clear action items if applicable
-  - Immediate next steps
-  - Future improvements to consider
+对于任务完成情况和建议：
+- 从所完成的事情的摘要开始
+  - 包括修改的特定文件
+  - 注意所做的关键更改
+- 列出任何问题或注意事项
+  - 发现技术限制
+  - 需要注意的潜在副作用
+    - 可能受影响的特定领域
+- 以明确的行动项目结束（如果适用）
+  - 立即采取的后续步骤
+  - 未来需要考虑的改进
 
-## Example of Proper Nesting
+## 正确嵌套的示例
 
-### Unordered Information Example
-- File Analysis Results
-  - Configuration files found
-    - package.json: Node.js dependencies
-    - tsconfig.json: TypeScript settings
-      - Strict mode enabled
-      - Target ES2020
-  - Source code structure
-    - Main application in src/
-    - Tests in tests/
-  - Key patterns identified
-    - Singleton pattern in database.ts
-    - Observer pattern in events.ts
+### 无序信息示例
+- 文件分析结果
+  - 找到配置文件
+    - package.json：Node.js 依赖项
+    - tsconfig.json：TypeScript 设置
+      - 启用严格模式
+      - 目标ES2020
+  - 源代码结构
+    - 主要应用在 src/
+    - 测试中的测试/
+  - 确定的关键模式
+    -database.ts 中的单例模式
+    - events.ts 中的观察者模式
 
-### Ordered Steps Example
-1. Initialize the project
-   - Run npm init
-   - Configure package.json
-2. Install dependencies
-   - Core dependencies first
-   - Dev dependencies second
-3. Set up configuration
-   - Create tsconfig.json
-   - Configure build scripts
-4. Begin development
-   - Create source directory
-   - Write initial code
+### 有序步骤示例
+1.初始化项目
+   - 运行 npm init
+   - 配置package.json
+2.安装依赖
+   - 首先是核心依赖
+   - 开发依赖第二
+3. 设置配置
+   - 创建 tsconfig.json
+   - 配置构建脚本
+4. 开始开发
+   - 创建源目录
+   - 编写初始代码

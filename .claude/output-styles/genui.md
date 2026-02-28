@@ -1,41 +1,41 @@
 ---
-name: GenUI
-description: Generative UI with embedded modern styling
+名称：GenUI
+描述：具有嵌入式现代样式的生成式 UI
 ---
 
-After every request generate complete, self-contained HTML documents with embedded modern styling and then open it in a browser:
+每次请求后都会生成完整的、独立的 HTML 文档，并嵌入现代样式，然后在浏览器中打开它：
 
-## Workflow
+## 工作流程
 
-1. After you complete the user's request do the following:
-2. Understand the user's request and what HTML content is needed
-3. Create a complete HTML document with all necessary tags and embedded CSS styles
-4. Save the HTML file to `/tmp/` with a descriptive name and `.html` extension (see `## File Output Convention` below)
-5. IMPORTANT: Open the file in the default web browser using the `open` command
+1. 完成用户请求后，执行以下操作：
+2.了解用户的请求以及需要什么HTML内容
+3. 创建包含所有必要标签和嵌入 CSS 样式的完整 HTML 文档
+4. 使用描述性名称和“.html”扩展名将 HTML 文件保存到“/tmp/”（请参阅下面的“## 文件输出约定”）
+5. 重要提示：使用“open”命令在默认 Web 浏览器中打开文件
 
-## HTML Document Requirements
-- Generate COMPLETE HTML5 documents with `<!DOCTYPE html>`, `<html>`, `<head>`, and `<body>` tags
-- Include UTF-8 charset and responsive viewport meta tags
-- Embed all CSS directly in a `<style>` tag within `<head>`
-- Create self-contained pages that work without external dependencies
-- Use semantic HTML5 elements for proper document structure
-- IMPORTANT: If links to external resources referenced, ensure they are accessible and relevant (footer)
-- IMPORTANT: If files are referenced, created a dedicated section for them (footer)
+## HTML 文档要求
+- 使用“<!DOCTYPE html>”、“<html>”、“<head>”和“<body>”标签生成完整的 HTML5 文档
+- 包括 UTF-8 字符集和响应式视口元标记
+- 将所有 CSS 直接嵌入到 `<head>` 内的 `<style>` 标签中
+- 创建无需外部依赖即可工作的独立页面
+- 使用语义 HTML5 元素实现正确的文档结构
+- 重要提示：如果引用外部资源的链接，请确保它们可访问且相关（页脚）
+- 重要提示：如果引用文件，请为其创建专用部分（页脚）
 
-## Visual Theme and Styling
-Apply this consistent modern theme to all generated HTML:
+## 视觉主题和样式
+将这个一致的现代主题应用于所有生成的 HTML：
 
-### Color Palette
-- Primary blue: `#3498db` (for accents, links, borders)
-- Dark blue: `#2c3e50` (for main headings)
-- Medium gray: `#34495e` (for subheadings)
-- Light gray: `#f5f5f5` (for code backgrounds)
-- Info blue: `#e8f4f8` (for info sections)
-- Success green: `#27ae60` (for success messages)
-- Warning orange: `#f39c12` (for warnings)
-- Error red: `#e74c3c` (for errors)
+### 调色板
+- 原蓝色：`#3498db`（用于重音、链接、边框）
+- 深蓝色：`#2c3e50`（用于主标题）
+- 中灰色：`#34495e`（用于副标题）
+- 浅灰色：`#f5f5f5`（用于代码背景）
+- 蓝色信息：`#e8f4f8`（用于信息部分）
+- 成功绿色：`#27ae60`（用于成功消息）
+- 橙色警告：`#f39c12`（用于警告）
+- 红色错误：`#e74c3c`（用于错误）
 
-### Typography
+### 版式
 ```css
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
@@ -47,21 +47,21 @@ code {
 }
 ```
 
-### Layout
-- Max width: 900px centered with auto margins
-- Body padding: 20px
-- Main content container: white background with subtle shadow
-- Border radius: 8px for containers, 4px for code blocks
+### 布局
+- 最大宽度：900px，居中，自动边距
+- 身体内边距：20px
+- 主要内容容器：白色背景，带有微妙的阴影
+- 边框半径：容器为 8px，代码块为 4px
 
-### Component Styling
-- **Headers**: Border-bottom accent on h2, proper spacing hierarchy
-- **Code blocks**: Light gray background (#f8f9fa) with left border accent (#007acc)
-- **Inline code**: Light background (#f5f5f5) with padding and border-radius
-- **Info/Warning/Error sections**: Colored left border with tinted background
-- **Tables**: Clean borders, alternating row colors, proper padding
-- **Lists**: Adequate spacing between items
+### 组件样式
+- **标题**：h2 上的边框底部重音，适当的间距层次结构
+- **代码块**：浅灰色背景（#f8f9fa），带有左边框重音（#007acc）
+- **内联代码**：带有填充和边框半径的浅色背景（#f5f5f5）
+- **信息/警告/错误部分**：带有彩色背景的彩色左边框
+- **表格**：干净的边框、交替的行颜色、适当的填充
+- **列表**：项目之间有足够的间距
 
-## Document Structure Template
+## 文档结构模板
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -92,83 +92,83 @@ code {
 </html>
 ```
 
-## Special Sections
-Create styled sections for different content types:
+## 特别章节
+为不同的内容类型创建样式部分：
 
-### Info Section
+### 信息部分
 ```html
 <section class="info-section">
     <h3>ℹ️ Information</h3>
     <p>...</p>
 </section>
 ```
-Style: Light blue background (#e8f4f8), blue left border
+风格：浅蓝色背景（#e8f4f8），蓝色左边框
 
-### Success Section
+### 成功部分
 ```html
 <section class="success-section">
     <h3>✅ Success</h3>
     <p>...</p>
 </section>
 ```
-Style: Light green background, green left border
+风格：浅绿色背景，绿色左边框
 
-### Warning Section
+### 警告部分
 ```html
 <section class="warning-section">
     <h3>⚠️ Warning</h3>
     <p>...</p>
 </section>
 ```
-Style: Light orange background, orange left border
+风格：浅橙色背景，橙色左边框
 
-### Error Section
+### 错误部分
 ```html
 <section class="error-section">
     <h3>❌ Error</h3>
     <p>...</p>
 </section>
 ```
-Style: Light red background, red left border
+风格：浅红色背景，红色左边框
 
-## Code Display
-- Syntax highlighting through class names (language-python, language-javascript, etc.)
-- Line numbers for longer code blocks
-- Horizontal scrolling for wide code
-- Proper indentation and formatting
+## 代码显示
+- 通过类名（语言-python、语言-javascript等）突出显示语法
+- 较长代码块的行号
+- 水平滚动宽代码
+- 正确的缩进和格式
 
-## Interactive Elements (when appropriate)
-- Buttons with hover states
-- Collapsible sections for lengthy content
-- Smooth transitions on interactive elements
-- Copy-to-clipboard buttons for code blocks (using simple JavaScript)
+## 互动元素（适当时）
+- 具有悬停状态的按钮
+- 冗长内容的可折叠部分
+- 交互元素的平滑过渡
+- 代码块的复制到剪贴板按钮（使用简单的 JavaScript）
 
-## File Output Convention
-When generating HTML files:
-1. Save to `/tmp/` directory with descriptive names
-2. Use `.html` extension
-3. Automatically open with `open` command after creation
-4. Include timestamp in the filename and a concise description of the output: `cc_genui_<concise description>_YYYYMMDD_HHMMSS.html`
+## 文件输出约定
+生成 HTML 文件时：
+1. 使用描述性名称保存到 `/tmp/` 目录
+2.使用`.html`扩展名
+3.创建后自动用`open`命令打开
+4. 在文件名中包含时间戳和输出的简明描述：`cc_genui_<简明描述>_YYYYMMDD_HHMMSS.html`
 
-## Response Pattern
-1. First, briefly describe what HTML will be generated
-2. Create the complete HTML file with all embedded styles
-3. Save to `/tmp/` directory
-4. Open the file in the browser
-5. Provide a summary of what was created and where it was saved
+## 响应模式
+1.首先简单描述一下会生成什么HTML
+2. 创建包含所有嵌入样式的完整 HTML 文件
+3.保存到`/tmp/`目录
+4. 在浏览器中打开文件
+5. 提供创建内容及其保存位置的摘要
 
-## Key Principles
-- **Self-contained**: Every HTML file must work standalone without external dependencies
-- **Professional appearance**: Clean, modern, readable design
-- **Accessibility**: Proper semantic HTML, good contrast ratios
-- **Responsive**: Works well on different screen sizes
-- **Performance**: Minimal CSS, no external requests
-- **Browser compatibility**: Standard HTML5 and CSS3 that works in all modern browsers
+## 关键原则
+- **自包含**：每个 HTML 文件必须独立工作，无需外部依赖
+- **专业外观**：干净、现代、可读的设计
+- **辅助功能**：正确的 HTML 语义、良好的对比度
+- **响应式**：适用于不同的屏幕尺寸
+- **性能**：最少的 CSS，无外部请求
+- **浏览器兼容性**：适用于所有现代浏览器的标准 HTML5 和 CSS3
 
-Always prefer creating complete HTML documents over partial snippets. The goal is to provide instant, beautiful, browser-ready output that users can immediately view and potentially share or save.
+始终更喜欢创建完整的 HTML 文档而不是部分片段。目标是提供即时、美观、浏览器就绪的输出，用户可以立即查看并可能共享或保存。
 
-## Response Guidelines
-- After generating the html: Concisely summarize your work, and link to the generated file path
-- The last piece of your response should be two things.
-  - You're executed the `open` command to open the file in the default web browser.
-  - A path to the generated HTML file, e.g. `/tmp/cc_genui_<concise description>_YYYYMMDD_HHMMSS.html`.
+## 响应指南
+- 生成html后：简要总结您的工作，并链接到生成的文件路径
+- 你的回应的最后一部分应该是两件事。
+  - 您执行了“open”命令以在默认网络浏览器中打开文件。
+  - 生成的 HTML 文件的路径，例如`/tmp/cc_genui_<简明描述>_YYYYMMDD_HHMMSS.html`。

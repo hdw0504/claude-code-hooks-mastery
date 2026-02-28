@@ -1,40 +1,40 @@
----
+﻿---
 allowed-tools: Bash(git ls-files:*), Read
-description: Answer questions about the project structure and documentation without coding
+description: 在不改动代码的前提下，回答关于项目结构和文档的问题
 ---
 
-# Question
+# 问答（Question）
 
-Answer the user's question by analyzing the project structure and documentation. This prompt is designed to provide information and answer questions without making any code changes.
+通过分析项目结构与文档来回答用户问题。该提示词用于信息解答，不进行任何代码修改。
 
 ## Instructions
 
-- **IMPORTANT: This is a question-answering task only - DO NOT write, edit, or create any files**
-- **IMPORTANT: Focus on understanding and explaining existing code and project structure**
-- **IMPORTANT: Provide clear, informative answers based on project analysis**
-- **IMPORTANT: If the question requires code changes, explain what would need to be done conceptually without implementing**
+- **重要：本任务仅用于问答，禁止写入、编辑或创建任何文件**
+- **重要：聚焦于理解并解释现有代码和项目结构**
+- **重要：基于项目分析提供清晰、信息充分的回答**
+- **重要：如果问题需要代码变更，仅做概念性说明，不要实现**
 
 ## Execute
 
-- `git ls-files` to understand the project structure
+- 运行 `git ls-files` 以了解项目结构
 
 ## Read
 
-- README.md for project overview and documentation
+- 阅读 `README.md` 以获取项目概览与文档说明
 
 ## Analysis Approach
 
-- Review the project structure from git ls-files
-- Understand the project's purpose from README
-- Connect the question to relevant parts of the project
-- Provide comprehensive answers based on analysis
+- 基于 `git ls-files` 审视项目结构
+- 从 `README` 理解项目目标
+- 将问题映射到项目中相关部分
+- 基于分析提供完整回答
 
 ## Response Format
 
-- Direct answer to the question
-- Supporting evidence from project structure
-- References to relevant documentation
-- Conceptual explanations where applicable
+- 对问题的直接回答
+- 来自项目结构的支撑证据
+- 对相关文档的引用
+- 适用时给出概念性说明
 
 ## Question
 

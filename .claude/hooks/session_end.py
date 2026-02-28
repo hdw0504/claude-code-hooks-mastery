@@ -6,6 +6,20 @@
 # ]
 # ///
 
+"""
+SessionEnd Hook 脚本。
+
+功能概述：
+1. 记录会话结束事件到 `logs/session_end.json`，并附加记录时间。
+2. 可选执行收尾清理（临时文件、陈旧 chat 日志）。
+3. 清理动作会单独记录到 `logs/cleanup.json`，便于追溯。
+
+函数作用：
+- `log_session_end`: 将 SessionEnd 原始输入做持久化记录。
+- `perform_cleanup`: 执行文件清理并返回清理动作列表。
+- `main`: 参数解析、日志写入、可选清理与清理日志落盘。
+"""
+
 import argparse
 import json
 import sys
@@ -20,7 +34,7 @@ except ImportError:
 
 
 def log_session_end(input_data):
-    """Log session end event to logs directory."""
+    """记录会话结束事件到日志目录，并补充 `logged_at` 时间戳。"""
     # Ensure logs directory exists
     log_dir = Path("logs")
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -48,7 +62,12 @@ def log_session_end(input_data):
 
 
 def perform_cleanup():
-    """Perform optional cleanup tasks at session end."""
+    """
+    执行会话结束时的可选清理任务。
+
+    Returns:
+        list[str]: 实际执行成功的清理动作描述列表。
+    """
     cleanup_actions = []
 
     # Example cleanup: Remove temporary files from logs directory
@@ -78,6 +97,14 @@ def perform_cleanup():
 
 
 def main():
+    """
+    SessionEnd 事件主入口。
+
+    流程：
+    1. 读取输入并落日志；
+    2. 根据 `--cleanup` 决定是否执行清理；
+    3. 将清理结果写入独立日志文件。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

@@ -3,6 +3,21 @@
 # requires-python = ">=3.8"
 # ///
 
+"""
+PreToolUse Hook 脚本。
+
+功能概述：
+1. 在工具执行前做轻量安全策略检查。
+2. 当前内置两类拦截：危险 `rm` 命令、敏感 `.env` 文件访问。
+3. 对被拦截请求返回退出码 2，提示 Claude 阻止本次工具调用。
+4. 对通过校验的请求照常写入 `logs/pre_tool_use.json`。
+
+函数作用：
+- `is_dangerous_rm_command`: 检测高风险递归删除命令模式。
+- `is_env_file_access`: 检测是否尝试读取/写入敏感 `.env` 文件。
+- `main`: 执行拦截判断、记录日志并返回合适退出码。
+"""
+
 import json
 import sys
 import re
@@ -10,8 +25,11 @@ from pathlib import Path
 
 def is_dangerous_rm_command(command):
     """
-    Comprehensive detection of dangerous rm commands.
-    Matches various forms of rm -rf and similar destructive patterns.
+    综合检测危险 rm 命令。
+
+    检测目标包括：
+    - `rm -rf` 及参数顺序变体；
+    - 携带递归删除参数并指向高危路径（如 `/`、`~`、`..`、通配符）。
     """
     # Normalize command by removing extra spaces and converting to lowercase
     normalized = ' '.join(command.lower().split())
@@ -53,7 +71,11 @@ def is_dangerous_rm_command(command):
 
 def is_env_file_access(tool_name, tool_input):
     """
-    Check if any tool is trying to access .env files containing sensitive data.
+    检查是否访问敏感 `.env` 文件。
+
+    规则说明：
+    - 允许 `.env.sample`（模板文件）；
+    - 拦截对真实 `.env` 的读写、复制、移动及 Bash 侧显式访问。
     """
     if tool_name in ['Read', 'Edit', 'MultiEdit', 'Write', 'Bash']:
         # Check file paths for file-based tools
@@ -82,6 +104,14 @@ def is_env_file_access(tool_name, tool_input):
     return False
 
 def main():
+    """
+    PreToolUse 事件主入口。
+
+    执行顺序：
+    1. 读取工具名称与输入参数。
+    2. 先做安全拦截（`.env` 与危险 `rm`）。
+    3. 通过后记录日志；失败时返回 2 并打印阻断原因。
+    """
     try:
         # Read JSON input from stdin
         input_data = json.load(sys.stdin)

@@ -7,6 +7,23 @@
 # ]
 # ///
 
+"""
+SubagentStop Hook 脚本。
+
+功能概述：
+1. 在子代理结束时记录完整事件日志。
+2. 可选导出 transcript 到 `logs/chat.json` 便于回看。
+3. 可选生成任务摘要并通过 TTS 播报“子代理已完成”。
+4. 使用 TTS 锁机制减少并发播报互相打断问题。
+
+函数作用：
+- `debug_log`: 写调试日志，辅助排查播报/摘要问题。
+- `get_tts_script_path`: 选择可用 TTS 实现脚本。
+- `extract_task_context`: 从 transcript 中提取任务上下文摘要素材。
+- `announce_subagent_completion`: 播报最终完成文案。
+- `main`: 处理参数、日志、导出、摘要生成与播报控制。
+"""
+
 import argparse
 import json
 import os
@@ -24,7 +41,7 @@ except ImportError:
 
 
 def debug_log(message: str) -> None:
-    """Write debug message to logs/subagent_debug.log"""
+    """写入子代理调试日志 `logs/subagent_debug.log`。"""
     try:
         log_dir = os.path.join(os.getcwd(), "logs")
         os.makedirs(log_dir, exist_ok=True)
@@ -59,8 +76,10 @@ except ImportError:
 
 def get_tts_script_path() -> Optional[str]:
     """
-    Determine which TTS script to use based on available API keys.
-    Priority order: ElevenLabs > OpenAI > pyttsx3
+    根据可用能力选择 TTS 脚本路径。
+
+    Returns:
+        Optional[str]: 可用脚本路径，不可用时返回 None。
     """
     # Get current script directory and construct utils/tts path
     script_dir = Path(__file__).parent
@@ -88,16 +107,13 @@ def get_tts_script_path() -> Optional[str]:
 
 def extract_task_context(input_data: dict) -> str:
     """
-    Extract task context from the subagent input data.
-
-    Looks for the agent transcript path and reads the initial task/prompt
-    from the JSONL transcript file.
+    从子代理输入与 transcript 中提取任务上下文。
 
     Args:
-        input_data: The input data dictionary from stdin
+        input_data: Hook 输入字典。
 
     Returns:
-        A brief description of what the subagent was doing
+        str: 简短任务描述，用于后续摘要生成或播报。
     """
     # Try to get agent transcript path
     transcript_path = input_data.get("agent_transcript_path")
@@ -162,10 +178,11 @@ def extract_task_context(input_data: dict) -> str:
 
 
 def announce_subagent_completion(message: str = "Subagent Complete") -> None:
-    """Announce subagent completion using the best available TTS service.
+    """
+    使用可用 TTS 服务播报子代理完成消息。
 
     Args:
-        message: The message to announce via TTS
+        message: 需要播报的文案。
     """
     try:
         tts_script = get_tts_script_path()
@@ -189,6 +206,15 @@ def announce_subagent_completion(message: str = "Subagent Complete") -> None:
 
 
 def main() -> None:
+    """
+    SubagentStop 事件主入口。
+
+    执行流程：
+    1. 记录结束事件日志；
+    2. 按需导出 transcript；
+    3. 按需提取任务上下文并生成摘要；
+    4. 通过锁控制并发 TTS 播报。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

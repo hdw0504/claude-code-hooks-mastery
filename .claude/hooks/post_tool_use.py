@@ -3,12 +3,31 @@
 # requires-python = ">=3.8"
 # ///
 
+"""
+PostToolUse Hook 脚本。
+
+功能概述：
+1. 在工具调用成功后接收事件输入。
+2. 将完整输入追加写入 `logs/post_tool_use.json`，用于行为审计与问题回放。
+3. 采用“失败静默”策略，确保日志异常不影响 Claude 主流程。
+
+函数作用：
+- `main`: 完成输入读取、日志目录初始化、JSON 追加写入与异常兜底。
+"""
+
 import json
 import os
 import sys
 from pathlib import Path
 
 def main():
+    """
+    PostToolUse 事件主入口。
+
+    说明：
+    - 本函数不做业务判断，只负责稳定记录事件。
+    - 日志文件为数组结构，每次事件 append 一条原始记录。
+    """
     try:
         # Read JSON input from stdin
         input_data = json.load(sys.stdin)

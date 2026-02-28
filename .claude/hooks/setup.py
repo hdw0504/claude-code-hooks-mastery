@@ -6,6 +6,25 @@
 # ]
 # ///
 
+"""
+Setup Hook 脚本（历史兼容）。
+
+功能概述：
+1. 记录 setup 事件输入，便于排查初始化行为。
+2. 采集项目基础信息与工具可用性，生成 additionalContext。
+3. 可选安装项目依赖，并执行轻量维护任务（如日志体积检查）。
+4. 支持将 `PROJECT_ROOT` 持久化到 `CLAUDE_ENV_FILE`。
+
+函数作用：
+- `log_setup`: 记录 setup 事件日志（附时间戳）。
+- `persist_env_variable`: 向 `CLAUDE_ENV_FILE` 追加导出环境变量。
+- `check_dependencies`: 检测 node/python3/uv/git 可用性。
+- `install_project_dependencies`: 按项目文件类型安装依赖。
+- `get_project_info`: 收集仓库与项目类型信息。
+- `run_maintenance_tasks`: 执行维护检查并输出结果摘要。
+- `main`: 串联参数解析、上下文生成与 JSON 输出。
+"""
+
 import argparse
 import json
 import os
@@ -22,7 +41,7 @@ except ImportError:
 
 
 def log_setup(input_data):
-    """Log setup event to logs directory."""
+    """记录 setup 事件到 `logs/setup.json`，并补充当前时间戳。"""
     # Ensure logs directory exists
     log_dir = Path("logs")
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -51,7 +70,12 @@ def log_setup(input_data):
 
 
 def persist_env_variable(name, value):
-    """Persist an environment variable via CLAUDE_ENV_FILE."""
+    """
+    通过 `CLAUDE_ENV_FILE` 持久化环境变量。
+
+    Returns:
+        bool: 成功写入返回 True；未配置文件或写入失败返回 False。
+    """
     env_file = os.environ.get('CLAUDE_ENV_FILE')
     if env_file:
         with open(env_file, 'a') as f:
@@ -61,7 +85,12 @@ def persist_env_variable(name, value):
 
 
 def check_dependencies():
-    """Check if common project dependencies are available."""
+    """
+    检测常见开发工具是否可用并返回版本信息。
+
+    Returns:
+        dict[str, str | None]: 工具名到版本字符串（或 None）的映射。
+    """
     deps_status = {}
 
     # Check for Node.js / npm
@@ -96,7 +125,12 @@ def check_dependencies():
 
 
 def install_project_dependencies():
-    """Attempt to install project dependencies based on detected files."""
+    """
+    根据项目文件自动尝试安装依赖。
+
+    Returns:
+        tuple[list[str], list[str]]: (安装成功项, 错误信息列表)。
+    """
     installed = []
     errors = []
 
@@ -151,7 +185,15 @@ def install_project_dependencies():
 
 
 def get_project_info(cwd):
-    """Gather project information for context."""
+    """
+    收集项目上下文信息。
+
+    Args:
+        cwd: 项目工作目录。
+
+    Returns:
+        list[str]: 可直接拼接到 additionalContext 的信息列表。
+    """
     info = []
 
     # Check for git repository
@@ -193,7 +235,15 @@ def get_project_info(cwd):
 
 
 def run_maintenance_tasks(cwd):
-    """Run periodic maintenance tasks."""
+    """
+    执行轻量维护任务并返回结果摘要。
+
+    Args:
+        cwd: 项目工作目录。
+
+    Returns:
+        list[str]: 维护过程产生的提示信息。
+    """
     tasks_completed = []
 
     # Check disk usage of logs directory
@@ -224,6 +274,15 @@ def run_maintenance_tasks(cwd):
 
 
 def main():
+    """
+    Setup 事件主入口。
+
+    核心流程：
+    1. 读取参数与输入；
+    2. 记录日志并收集上下文；
+    3. 按 trigger 执行初始化或维护逻辑；
+    4. 输出标准 `hookSpecificOutput.additionalContext`。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

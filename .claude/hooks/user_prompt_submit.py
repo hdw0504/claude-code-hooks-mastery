@@ -6,6 +6,22 @@
 # ]
 # ///
 
+"""
+UserPromptSubmit Hook 脚本。
+
+功能概述：
+1. 在用户提交提示词时记录输入日志。
+2. 可选保存会话 prompt 历史，支撑状态栏或会话回溯能力。
+3. 可选为会话生成 agent 名称（优先 Ollama，失败回退 Anthropic）。
+4. 可选执行提示词校验并在违规时阻断提交（退出码 2）。
+
+函数作用：
+- `log_user_prompt`: 记录原始 UserPromptSubmit 输入。
+- `manage_session_data`: 维护会话 JSON（prompts 与 agent_name）。
+- `validate_prompt`: 按规则检查提示词是否应阻断。
+- `main`: 参数解析、日志、会话维护与可选校验拦截。
+"""
+
 import argparse
 import json
 import os
@@ -21,7 +37,13 @@ except ImportError:
 
 
 def log_user_prompt(session_id, input_data):
-    """Log user prompt to logs directory."""
+    """
+    记录用户提交的 prompt 事件。
+
+    Args:
+        session_id: 会话 ID（当前仅作为语义参数，便于后续扩展）。
+        input_data: Hook 原始输入。
+    """
     # Ensure logs directory exists
     log_dir = Path("logs")
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -49,7 +71,13 @@ def log_user_prompt(session_id, input_data):
 
 
 def manage_session_data(session_id, prompt, name_agent=False):
-    """Manage session data in the new JSON structure."""
+    """
+    维护会话数据文件（`.claude/data/sessions/<session_id>.json`）。
+
+    行为：
+    - 追加本次 prompt 到 `prompts` 列表；
+    - 在 `name_agent=True` 且尚无 `agent_name` 时尝试自动命名。
+    """
     import subprocess
     
     # Ensure sessions directory exists
@@ -119,8 +147,15 @@ def manage_session_data(session_id, prompt, name_agent=False):
 
 def validate_prompt(prompt):
     """
-    Validate the user prompt for security or policy violations.
-    Returns tuple (is_valid, reason).
+    校验用户提示词是否命中阻断规则。
+
+    Args:
+        prompt: 用户输入的提示词文本。
+
+    Returns:
+        tuple[bool, str | None]:
+            - 第一个值表示是否允许通过；
+            - 第二个值为阻断原因（允许时为 None）。
     """
     # Example validation rules (customize as needed)
     blocked_patterns = [
@@ -138,6 +173,15 @@ def validate_prompt(prompt):
 
 
 def main():
+    """
+    UserPromptSubmit 事件主入口。
+
+    执行流程：
+    1. 解析参数并读取输入；
+    2. 记录日志；
+    3. 按需更新会话数据；
+    4. 按需执行提示词校验并决定是否阻断。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()
