@@ -1,4 +1,5 @@
-﻿---
+﻿在不改动代码的前提下，回答关于项目结构和文档的问题
+---
 allowed-tools: Bash(git ls-files:*), Read
 description: 在不改动代码的前提下，回答关于项目结构和文档的问题
 ---

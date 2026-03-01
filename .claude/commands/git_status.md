@@ -1,4 +1,5 @@
-﻿---
+﻿了解 Git 仓库的当前状态
+---
 allowed-tools: Bash(git:*)
 description: 了解 Git 仓库的当前状态
 ---

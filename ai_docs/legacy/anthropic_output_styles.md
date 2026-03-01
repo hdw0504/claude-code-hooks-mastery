@@ -1,59 +1,42 @@
-# Output styles
+# 输出样式
 
-> Adapt Claude Code for uses beyond software engineering
+> 让 Claude Code 适应软件工程之外的用途
 
-Output styles allow you to use Claude Code as any type of agent while keeping
-its core capabilities, such as running local scripts, reading/writing files, and
-tracking TODOs.
+输出样式允许你将 Claude Code 用作任何类型的代理，同时保留其核心功能，例如运行本地脚本、读写文件和跟踪 TODO。
 
-## Built-in output styles
+## 内置输出样式
 
-Claude Code's **Default** output style is the existing system prompt, designed
-to help you complete software engineering tasks efficiently.
+Claude Code 的 **Default**（默认）输出样式是现有的系统提示词，旨在帮助你高效完成软件工程任务。
 
-There are two additional built-in output styles focused on teaching you the
-codebase and how Claude operates:
+还有两种额外的内置输出样式，专注于教你代码库和 Claude 的工作方式：
 
-* **Explanatory**: Provides educational "Insights" in between helping you
-  complete software engineering tasks. Helps you understand implementation
-  choices and codebase patterns.
+* **Explanatory**（解释性）：在帮助你完成软件工程任务的同时提供教育性的"见解"。帮助你理解实现选择和代码库模式。
 
-* **Learning**: Collaborative, learn-by-doing mode where Claude will not only
-  share "Insights" while coding, but also ask you to contribute small, strategic
-  pieces of code yourself. Claude Code will add `TODO(human)` markers in your
-  code for you to implement.
+* **Learning**（学习）：协作式的边做边学模式，Claude 不仅会在编码时分享"见解"，还会要求你自己贡献小而战略性的代码片段。Claude Code 会在你的代码中添加 `TODO(human)` 标记供你实现。
 
-## How output styles work
+## 输出样式的工作原理
 
-Output styles directly modify Claude Code's system prompt.
+输出样式直接修改 Claude Code 的系统提示词。
 
-* Non-default output styles exclude instructions specific to code generation and
-  efficient output normally built into Claude Code (such as responding concisely
-  and verifying code with tests).
-* Instead, these output styles have their own custom instructions added to the
-  system prompt.
+* 非默认输出样式排除了 Claude Code 中通常内置的特定于代码生成和高效输出的指令（例如简洁响应和使用测试验证代码）。
+* 相反，这些输出样式将自己的自定义指令添加到系统提示词中。
 
-## Change your output style
+## 更改输出样式
 
-You can either:
+你可以：
 
-* Run `/output-style` to access the menu and select your output style (this can
-  also be accessed from the `/config` menu)
+* 运行 `/output-style` 访问菜单并选择输出样式（也可以从 `/config` 菜单访问）
 
-* Run `/output-style [style]`, such as `/output-style explanatory`, to directly
-  switch to a style
+* 运行 `/output-style [style]`，例如 `/output-style explanatory`，直接切换到某个样式
 
-These changes apply to the [local project level](/en/docs/claude-code/settings)
-and are saved in `.claude/settings.local.json`.
+这些更改应用于[本地项目级别](/en/docs/claude-code/settings)，并保存在 `.claude/settings.local.json` 中。
 
-## Create a custom output style
+## 创建自定义输出样式
 
-To set up a new output style with Claude's help, run
+要在 Claude 的帮助下设置新的输出样式，运行
 `/output-style:new I want an output style that ...`
 
-By default, output styles created through `/output-style:new` are saved as
-markdown files at the user level in `~/.claude/output-styles` and can be used
-across projects. They have the following structure:
+默认情况下，通过 `/output-style:new` 创建的输出样式作为 markdown 文件保存在用户级别的 `~/.claude/output-styles` 中，可以跨项目使用。它们具有以下结构：
 
 ```markdown
 ---
@@ -72,28 +55,18 @@ tasks. [Your custom instructions here...]
 [Define how the assistant should behave in this style...]
 ```
 
-You can also create your own output style Markdown files and save them either at
-the user level (`~/.claude/output-styles`) or the project level
-(`.claude/output-styles`).
+你也可以创建自己的输出样式 Markdown 文件，并将它们保存在用户级别（`~/.claude/output-styles`）或项目级别（`.claude/output-styles`）。
 
-## Comparisons to related features
+## 与相关功能的比较
 
-### Output Styles vs. CLAUDE.md vs. --append-system-prompt
+### 输出样式 vs. CLAUDE.md vs. --append-system-prompt
 
-Output styles completely “turn off” the parts of Claude Code’s default system
-prompt specific to software engineering. Neither CLAUDE.md nor
-`--append-system-prompt` edit Claude Code’s default system prompt. CLAUDE.md
-adds the contents as a user message *following* Claude Code’s default system
-prompt. `--append-system-prompt` appends the content to the system prompt.
+输出样式完全"关闭"了 Claude Code 默认系统提示词中特定于软件工程的部分。CLAUDE.md 和 `--append-system-prompt` 都不会编辑 Claude Code 的默认系统提示词。CLAUDE.md 将内容作为用户消息添加到 Claude Code 默认系统提示词*之后*。`--append-system-prompt` 将内容追加到系统提示词。
 
-### Output Styles vs. [Agents](/en/docs/claude-code/sub-agents)
+### 输出样式 vs. [代理](/en/docs/claude-code/sub-agents)
 
-Output styles directly affect the main agent loop and only affect the system
-prompt. Agents are invoked to handle specific tasks and can include additional
-settings like the model to use, the tools they have available, and some context
-about when to use the agent.
+输出样式直接影响主代理循环，仅影响系统提示词。代理被调用来处理特定任务，可以包括额外的设置，如要使用的模型、可用的工具以及何时使用代理的一些上下文。
 
-### Output Styles vs. [Custom Slash Commands](/en/docs/claude-code/slash-commands)
+### 输出样式 vs. [自定义 Slash 命令](/en/docs/claude-code/slash-commands)
 
-You can think of output styles as “stored system prompts” and custom slash
-commands as “stored prompts”.
+你可以将输出样式视为"存储的系统提示词"，将自定义 slash 命令视为"存储的提示词"。

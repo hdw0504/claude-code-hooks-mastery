@@ -90,7 +90,7 @@ For task completion and recommendations:
 
 ### Ordered Steps Example
 1. Initialize the project
-   - Run npm init
+   - Run pnpm init
    - Configure package.json
 2. Install dependencies
    - Core dependencies first

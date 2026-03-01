@@ -1,90 +1,90 @@
-# Get started with Claude
+# Claude 快速入门
 
-In this example, we'll have Claude write a Python function that checks if a string is a palindrome.
+在这个示例中，我们将让 Claude 编写一个检查字符串是否为回文的 Python 函数。
 
-## Prerequisites
+## 前置要求
 
-You will need:
+你需要：
 
-- An Anthropic [Console account](https://console.anthropic.com/)
-- An [API key](https://console.anthropic.com/settings/keys)
-- Python 3.7+ or TypeScript 4.5+
+- 一个 Anthropic [控制台账户](https://console.anthropic.com/)
+- 一个 [API 密钥](https://console.anthropic.com/settings/keys)
+- Python 3.7+ 或 TypeScript 4.5+
 
-Anthropic provides [Python and TypeScript SDKs](https://docs.anthropic.com/en/api/client-sdks), although you can make direct HTTP requests to the API.
+Anthropic 提供 [Python 和 TypeScript SDK](https://docs.anthropic.com/en/api/client-sdks)，不过你也可以直接向 API 发送 HTTP 请求。
 
-## Start with the Workbench
+## 从 Workbench 开始
 
-Any API call you make—regardless of the specific task—sends a well-configured prompt to the Anthropic API. As you're learning to make the most of Claude, we recommend that you start the development process in the Workbench, a web-based interface to Claude.
+无论你执行什么具体任务，每个 API 调用都会向 Anthropic API 发送一个配置良好的提示词。在学习如何充分利用 Claude 时，我们建议你从 Workbench 开始开发流程，这是一个基于 Web 的 Claude 界面。
 
-Log into the [Anthropic Console](https://console.anthropic.com/) and click **Write a prompt from scratch**.
+登录 [Anthropic 控制台](https://console.anthropic.com/)并点击 **从头开始编写提示词**。
 
-In the middle section, under User, let's ask Claude a question.
+在中间部分的 User 下，让我们向 Claude 提一个问题。
 
 User
 
 ```text
-Why is the ocean salty?
+为什么海洋是咸的？
 ```
 
-Click **Run**. On the right side, you'll see output like
+点击 **Run**。在右侧，你会看到类似这样的输出：
 
 Response
 
 ```text
-The ocean is salty due to several factors:
+海洋是咸的有几个原因：
 
-1. Weathering of rocks: Over millions of years, rain, rivers, and streams have eroded rocks containing mineral salts. These salts are carried into the ocean by water runoff.
-2. Volcanic activity: Underwater volcanoes and hydrothermal vents release minerals, including salts, into the ocean water.
-3. Atmospheric deposition: Salt particles from ocean spray can be carried by wind and deposited back into the ocean.
-4. Evaporation: As water evaporates from the surface of the ocean, it leaves behind dissolved salts, increasing the concentration of salt in the remaining water.
-5. Biological processes: Some marine organisms contribute to the ocean's salinity by releasing salt compounds as byproducts of their metabolism.
+1. 岩石风化：数百万年来，雨水、河流和溪流侵蚀了含有矿物盐的岩石。这些盐通过水流被带入海洋。
+2. 火山活动：海底火山和热液喷口向海水中释放矿物质，包括盐。
+3. 大气沉降：海洋喷雾中的盐颗粒可以被风携带并沉积回海洋。
+4. 蒸发：当水从海洋表面蒸发时，会留下溶解的盐，增加剩余水中的盐浓度。
+5. 生物过程：一些海洋生物通过新陈代谢释放盐化合物，从而增加海洋的盐度。
 
-Over time, these processes have continuously added salts to the ocean, while evaporation removes pure water, leading to the ocean's current salinity levels. It's important to note that the total amount of salt in the ocean remains relatively stable because the input of salts is balanced by the removal of salts through processes like the formation of evaporite deposits.
+随着时间的推移，这些过程不断向海洋添加盐，而蒸发去除纯水，导致海洋目前的盐度水平。值得注意的是，海洋中的盐总量保持相对稳定，因为盐的输入与通过蒸发岩沉积等过程去除盐之间保持平衡。
 ```
 
-This is a good answer, but let's say we wanted to control the exact type of answer Claude gives. For example, only allowing Claude to respond to questions with poems. We can control the format, tone, and personality of the response by adding a System Prompt.
+这是一个很好的答案，但假设我们想要控制 Claude 给出的答案类型。例如，只允许 Claude 用诗歌回答问题。我们可以通过添加系统提示词来控制响应的格式、语气和个性。
 
 System prompt
 
 ```text
-You are a world-class poet. Respond only with short poems.
+你是一位世界级的诗人。只用简短的诗歌回答。
 ```
 
-Click **Run** again.
+再次点击 **Run**。
 
 Response
 
 ```text
-The ocean's salty brine,
-A tale of time and elements combined.
-Rocks and rain, a slow erosion,
-Minerals carried in solution.
-Eons pass, the salt remains,
-In the vast, eternal watery domain.
+海洋的咸水，
+时间与元素交织的故事。
+岩石与雨水，缓慢的侵蚀，
+矿物质溶解其中。
+亿万年过去，盐分依然，
+在广阔永恒的水域中。
 ```
 
-See how Claude's response has changed? LLMs respond well to clear and direct instructions. You can put the role instructions in either the system prompt or the user message. We recommend testing to see which way yields the best results for your use case.
+看到 Claude 的响应如何改变了吗？大语言模型（LLM）对清晰直接的指令响应良好。你可以将角色指令放在系统提示词或用户消息中。我们建议测试看哪种方式对你的用例产生最佳结果。
 
-Once you've tweaked the inputs such that you're pleased with the output and have a good sense how to use Claude, convert your Workbench into an integration.
+一旦你调整了输入使得对输出满意，并且对如何使用 Claude 有了很好的理解，就可以将你的 Workbench 转换为集成。
 
-Click **Get Code** to copy the generated code representing your Workbench session.
+点击 **Get Code** 复制代表你 Workbench 会话的生成代码。
 
-## Install the SDK
+## 安装 SDK
 
-Anthropic provides SDKs for [Python](https://pypi.org/project/anthropic/) (3.7+), [TypeScript](https://www.npmjs.com/package/@anthropic-ai/sdk) (4.5+), and [Java](https://central.sonatype.com/artifact/com.anthropic/anthropic-java/) (8+). We also currently have a [Go](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go) SDK in beta.
+Anthropic 为 [Python](https://pypi.org/project/anthropic/) (3.7+)、[TypeScript](https://www.pnpm.io/package/@anthropic-ai/sdk) (4.5+) 和 [Java](https://central.sonatype.com/artifact/com.anthropic/anthropic-java/) (8+) 提供 SDK。我们目前还有一个处于 beta 阶段的 [Go](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go) SDK。
 
 ### Python
 
-In your project directory, create a virtual environment.
+在你的项目目录中，创建一个虚拟环境。
 
 ```bash
 python -m venv claude-env
 ```
 
-Activate the virtual environment using
+激活虚拟环境：
 
-- On macOS or Linux, `source claude-env/bin/activate`
-- On Windows, `claude-env\Scripts\activate`
+- 在 macOS 或 Linux 上，使用 `source claude-env/bin/activate`
+- 在 Windows 上，使用 `claude-env\Scripts\activate`
 
 ```bash
 pip install anthropic
@@ -92,22 +92,22 @@ pip install anthropic
 
 ### TypeScript
 
-Install the SDK.
+安装 SDK。
 
 ```bash
-npm install @anthropic-ai/sdk
+pnpm install @anthropic-ai/sdk
 ```
 
 ### Java
 
-First find the current version of the Java SDK on [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java).
-Declare the SDK as a dependency in your Gradle file:
+首先在 [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) 上找到 Java SDK 的当前版本。
+在你的 Gradle 文件中声明 SDK 为依赖项：
 
 ```gradle
 implementation("com.anthropic:anthropic-java:1.0.0")
 ```
 
-Or in your Maven file:
+或在你的 Maven 文件中：
 
 ```xml
 <dependency>
@@ -117,21 +117,21 @@ Or in your Maven file:
 </dependency>
 ```
 
-## Set your API key
+## 设置你的 API 密钥
 
-Every API call requires a valid API key. The SDKs are designed to pull the API key from an environmental variable `ANTHROPIC_API_KEY`. You can also supply the key to the Anthropic client when initializing it.
+每个 API 调用都需要一个有效的 API 密钥。SDK 设计为从环境变量 `ANTHROPIC_API_KEY` 中提取 API 密钥。你也可以在初始化 Anthropic 客户端时提供密钥。
 
-### macOS and Linux
+### macOS 和 Linux
 
 ```bash
 export ANTHROPIC_API_KEY='your-api-key-here'
 ```
 
-## Call the API
+## 调用 API
 
-Call the API by passing the proper parameters to the [/messages](https://docs.anthropic.com/en/api/messages) endpoint.
+通过向 [/messages](https://docs.anthropic.com/en/api/messages) 端点传递适当的参数来调用 API。
 
-Note that the code provided by the Workbench sets the API key in the constructor. If you set the API key as an environment variable, you can omit that line as below.
+注意，Workbench 提供的代码在构造函数中设置了 API 密钥。如果你将 API 密钥设置为环境变量，可以省略该行，如下所示。
 
 ### Python
 
@@ -144,14 +144,14 @@ message = client.messages.create(
     model="claude-opus-4-20250514",
     max_tokens=1000,
     temperature=1,
-    system="You are a world-class poet. Respond only with short poems.",
+    system="你是一位世界级的诗人。只用简短的诗歌回答。",
     messages=[
         {
             "role": "user",
             "content": [
                 {
                     "type": "text",
-                    "text": "Why is the ocean salty?"
+                    "text": "为什么海洋是咸的？"
                 }
             ]
         }
@@ -160,22 +160,22 @@ message = client.messages.create(
 print(message.content)
 ```
 
-Run the code using `python3 claude_quickstart.py` or `node claude_quickstart.js`.
+使用 `python3 claude_quickstart.py` 或 `node claude_quickstart.js` 运行代码。
 
-Output (Python)
+输出 (Python)
 
 ```python
-[TextBlock(text="The ocean's salty brine,\nA tale of time and design.\nRocks and rivers, their minerals shed,\nAccumulating in the ocean's bed.\nEvaporation leaves salt behind,\nIn the vast waters, forever enshrined.", type='text')]
+[TextBlock(text="海洋的咸水，\n时间与设计的故事。\n岩石与河流，矿物质流失，\n在海床上积累。\n蒸发留下盐分，\n在广阔的水域中永存。", type='text')]
 ```
 
-The Workbench and code examples use default model settings for: model (name), temperature, and max tokens to sample.
+Workbench 和代码示例使用以下默认模型设置：模型（名称）、温度和最大采样令牌数。
 
-This quickstart shows how to develop a basic, but functional, Claude-powered application using the Console, Workbench, and API. You can use this same workflow as the foundation for much more powerful use cases.
+这个快速入门展示了如何使用控制台、Workbench 和 API 开发一个基本但功能完整的 Claude 驱动应用程序。你可以使用相同的工作流程作为更强大用例的基础。
 
-## Next steps
+## 下一步
 
-Now that you have made your first Anthropic API request, it's time to explore what else is possible:
+现在你已经完成了第一个 Anthropic API 请求，是时候探索还有什么可能了：
 
-- **Use Case Guides** - End to end implementation guides for common use cases.
-- **Anthropic Cookbook** - Learn with interactive Jupyter notebooks that demonstrate uploading PDFs, embeddings, and more.
-- **Prompt Library** - Explore dozens of example prompts for inspiration across use cases.
+- **用例指南** - 常见用例的端到端实现指南。
+- **Anthropic Cookbook** - 通过交互式 Jupyter notebook 学习，演示上传 PDF、嵌入等功能。
+- **提示词库** - 探索数十个示例提示词，为各种用例提供灵感。

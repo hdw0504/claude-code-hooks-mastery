@@ -39,8 +39,8 @@ files:
     action: "updated" 
     description: "Changed timeout settings"
 commands:
-  - "npm test"
-  - "npm run lint"
+  - "pnpm test"
+  - "pnpm run lint"
 notes:
   - "All changes follow existing code patterns"
   - "No breaking changes introduced"

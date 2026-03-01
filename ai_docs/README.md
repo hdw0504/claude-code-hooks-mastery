@@ -1,4 +1,4 @@
-# AI Docs
+# AI 文档
 
 - claude_code_hooks_docs.md - https://code.claude.com/docs/en/hooks
 - claude_code_hooks_getting_started.md - https://code.claude.com/docs/en/hooks-guide

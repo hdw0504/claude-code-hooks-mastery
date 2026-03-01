@@ -1,4 +1,5 @@
-﻿---
+﻿通过分析代码库结构和 README，为新代理会话加载上下文
+---
 allowed-tools: Bash, Read
 description: 通过分析代码库结构和 README，为新代理会话加载上下文
 ---

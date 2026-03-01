@@ -1,4 +1,5 @@
-﻿---
+﻿基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
+---
 description: 基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
 argument-hint: [user prompt] [orchestration prompt]
 model: opus

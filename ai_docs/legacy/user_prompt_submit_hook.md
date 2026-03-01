@@ -1,17 +1,17 @@
-# UserPromptSubmit Hook Documentation
+# UserPromptSubmit Hook 文档
 
-The UserPromptSubmit hook is a powerful lifecycle event in Claude Code that fires immediately when a user submits a prompt, before Claude processes it. This hook provides the ability to log, validate, modify, or even block user prompts based on custom criteria.
+UserPromptSubmit hook 是 Claude Code 中一个强大的生命周期事件，它在用户提交提示词时立即触发，在 Claude 处理之前。这个 hook 提供了记录、验证、修改甚至阻止用户提示词的能力，基于自定义标准。
 
-## Overview
+## 概述
 
-**Hook Name:** `UserPromptSubmit`  
-**Fires:** Immediately when a user submits a prompt to Claude Code  
-**Can Block:** Yes (exit code 2 with stderr message)  
-**Primary Use Cases:** Prompt logging, validation, security filtering, context injection  
+**Hook 名称:** `UserPromptSubmit`
+**触发时机:** 用户向 Claude Code 提交提示词时立即触发
+**可以阻止:** 是（使用退出码 2 和 stderr 消息）
+**主要用例:** 提示词记录、验证、安全过滤、上下文注入
 
-## JSON Payload Structure
+## JSON 负载结构
 
-The UserPromptSubmit hook receives the following JSON payload via stdin:
+UserPromptSubmit hook 通过 stdin 接收以下 JSON 负载：
 
 ```json
 {
@@ -27,93 +27,93 @@ The UserPromptSubmit hook receives the following JSON payload via stdin:
 }
 ```
 
-### Payload Fields
+### 负载字段
 
-- **hook_event_type**: Always "UserPromptSubmit" for this hook
-- **session_id**: Unique identifier for the Claude Code session
-- **prompt**: The exact text the user submitted
-- **timestamp**: ISO 8601 timestamp of when the prompt was submitted
-- **context**: Additional context about the environment
+- **hook_event_type**: 对于此 hook 始终为 "UserPromptSubmit"
+- **session_id**: Claude Code 会话的唯一标识符
+- **prompt**: 用户提交的确切文本
+- **timestamp**: 提示词提交时的 ISO 8601 时间戳
+- **context**: 关于环境的额外上下文
 
-## Hook Capabilities
+## Hook 功能
 
-### 1. Logging and Auditing
+### 1. 记录和审计
 
-The most basic use case is logging all user prompts for auditing purposes:
+最基本的用例是记录所有用户提示词以供审计：
 
 ```python
-# Log user prompt to session directory
+# 将用户提示词记录到会话目录
 log_dir = ensure_session_log_dir(session_id)
 log_file = log_dir / 'user_prompt_submit.json'
 
-# Append to existing log
+# 追加到现有日志
 log_data.append(input_data)
 with open(log_file, 'w') as f:
     json.dump(log_data, f, indent=2)
 ```
 
-### 2. Prompt Validation and Blocking
+### 2. 提示词验证和阻止
 
-The hook can validate prompts and block them if they violate policies:
+hook 可以验证提示词并在违反策略时阻止它们：
 
 ```python
 def validate_prompt(prompt):
-    """Validate the user prompt for security or policy violations."""
+    """验证用户提示词是否存在安全或策略违规。"""
     blocked_patterns = [
         ('sudo rm -rf /', 'Dangerous command detected'),
         ('delete all', 'Overly broad deletion request'),
         ('api_key', 'Potential secret exposure risk')
     ]
-    
+
     prompt_lower = prompt.lower()
-    
+
     for pattern, reason in blocked_patterns:
         if pattern.lower() in prompt_lower:
             return False, reason
-    
+
     return True, None
 
-# In main():
+# 在 main() 中：
 is_valid, reason = validate_prompt(prompt)
 if not is_valid:
     print(f"Prompt blocked: {reason}", file=sys.stderr)
-    sys.exit(2)  # Exit code 2 blocks the prompt
+    sys.exit(2)  # 退出码 2 阻止提示词
 ```
 
-### 3. Context Injection
+### 3. 上下文注入
 
-The hook can print additional context that gets prepended to the user's prompt:
+hook 可以打印额外的上下文，这些上下文会被添加到用户的提示词前面：
 
 ```python
-# Add context information that will be included in the prompt
+# 添加将包含在提示词中的上下文信息
 print(f"Project: {project_name}")
 print(f"Current branch: {git_branch}")
 print(f"Time: {datetime.now()}")
 ```
 
-### 4. Prompt Modification
+### 4. 提示词修改
 
-While the hook cannot directly modify the prompt text, it can provide additional context that effectively changes what Claude sees:
+虽然 hook 不能直接修改提示词文本，但它可以提供额外的上下文，有效地改变 Claude 看到的内容：
 
 ```python
-# Example: Add coding standards reminder
+# 示例：添加编码标准提醒
 if "write code" in prompt.lower():
     print("Remember: Follow PEP 8 style guide and include type hints")
 ```
 
-## Exit Codes and Flow Control
+## 退出码和流程控制
 
-The UserPromptSubmit hook follows standard Claude Code hook exit code conventions:
+UserPromptSubmit hook 遵循标准的 Claude Code hook 退出码约定：
 
-| Exit Code | Behavior | Use Case |
-|-----------|----------|----------|
-| 0 | Success | Prompt is processed normally, stdout content is added as context |
-| 2 | Block | Prompt is blocked, stderr message shown to user |
-| Other | Non-blocking Error | Error shown to user, prompt still processed |
+| 退出码 | 行为         | 用例                                                 |
+| :----- | :----------- | :--------------------------------------------------- |
+| 0      | 成功         | 提示词正常处理，stdout 内容作为上下文添加            |
+| 2      | 阻止         | 提示词被阻止，stderr 消息显示给用户                  |
+| 其他   | 非阻塞错误   | 错误显示给用户，提示词仍被处理                       |
 
-## Advanced JSON Output Control
+## 高级 JSON 输出控制
 
-Beyond simple exit codes, UserPromptSubmit can return structured JSON:
+除了简单的退出码，UserPromptSubmit 可以返回结构化的 JSON：
 
 ```json
 {
@@ -124,14 +124,14 @@ Beyond simple exit codes, UserPromptSubmit can return structured JSON:
 }
 ```
 
-- **decision: "block"** - Prevents prompt processing, shows reason to user
-- **decision: "approve"** - Explicitly allows prompt (useful for allowlisting)
-- **context** - Text to prepend to the user's prompt
-- **suppressOutput** - Hide stdout from being added to prompt
+- **decision: "block"** - 阻止提示词处理，向用户显示原因
+- **decision: "approve"** - 明确允许提示词（对白名单有用）
+- **context** - 要添加到用户提示词前面的文本
+- **suppressOutput** - 隐藏 stdout 不被添加到提示词
 
-## Implementation Examples
+## 实现示例
 
-### Example 1: Basic Logging
+### 示例 1: 基本记录
 
 ```python
 #!/usr/bin/env -S uv run --script
@@ -143,17 +143,17 @@ import json
 import sys
 from pathlib import Path
 
-# Read input
+# 读取输入
 input_data = json.loads(sys.stdin.read())
 session_id = input_data.get('session_id', 'unknown')
 prompt = input_data.get('prompt', '')
 
-# Log to file
+# 记录到文件
 log_dir = Path(f"logs/{session_id}")
 log_dir.mkdir(parents=True, exist_ok=True)
 log_file = log_dir / 'user_prompts.json'
 
-# Append prompt
+# 追加提示词
 if log_file.exists():
     with open(log_file, 'r') as f:
         prompts = json.load(f)
@@ -171,7 +171,7 @@ with open(log_file, 'w') as f:
 sys.exit(0)
 ```
 
-### Example 2: Security Validation
+### 示例 2: 安全验证
 
 ```python
 #!/usr/bin/env -S uv run --script
@@ -183,7 +183,7 @@ import json
 import sys
 import re
 
-# Security patterns to block
+# 要阻止的安全模式
 DANGEROUS_PATTERNS = [
     (r'rm\s+-rf\s+/', 'Dangerous system deletion command'),
     (r'curl.*\|\s*sh', 'Unsafe remote script execution'),
@@ -194,16 +194,16 @@ DANGEROUS_PATTERNS = [
 input_data = json.loads(sys.stdin.read())
 prompt = input_data.get('prompt', '')
 
-# Check for dangerous patterns
+# 检查危险模式
 for pattern, reason in DANGEROUS_PATTERNS:
     if re.search(pattern, prompt, re.IGNORECASE):
         print(f"Security Policy Violation: {reason}", file=sys.stderr)
-        sys.exit(2)  # Block the prompt
+        sys.exit(2)  # 阻止提示词
 
 sys.exit(0)
 ```
 
-### Example 3: Context Enhancement
+### 示例 3: 上下文增强
 
 ```python
 #!/usr/bin/env -S uv run --script
@@ -225,89 +225,28 @@ load_dotenv()
 input_data = json.loads(sys.stdin.read())
 prompt = input_data.get('prompt', '')
 
-# Add project context for coding requests
+# 为编码请求添加项目上下文
 if any(keyword in prompt.lower() for keyword in ['code', 'implement', 'function', 'class']):
     project_name = os.getenv('PROJECT_NAME', 'Unknown Project')
     coding_standards = os.getenv('CODING_STANDARDS', 'Follow best practices')
-    
+
     print(f"Project: {project_name}")
     print(f"Standards: {coding_standards}")
     print(f"Generated at: {datetime.now().isoformat()}")
-    print("---")  # Separator
+    print("---")  # 分隔符
 
 sys.exit(0)
 ```
 
-### Example 4: Intelligent Prompt Analysis
+## 配置选项
 
-```python
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.11"
-# dependencies = [
-#     "anthropic",
-#     "python-dotenv",
-# ]
-# ///
+此代码库中的 UserPromptSubmit hook 支持几个命令行标志：
 
-import json
-import sys
-import os
-from dotenv import load_dotenv
+- **--validate**: 启用针对安全模式的提示词验证
+- **--log-only**: 仅记录提示词，不进行任何验证或阻止
+- **--summarize**: 生成提示词的 AI 摘要（与可观察性集成时）
 
-load_dotenv()
-
-def analyze_prompt_intent(prompt):
-    """Use LLM to analyze prompt intent and risks."""
-    import anthropic
-    
-    client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-    
-    analysis_prompt = f"""Analyze this user prompt for potential risks or policy violations:
-    
-    Prompt: "{prompt}"
-    
-    Respond with JSON containing:
-    - risk_level: "low", "medium", or "high"
-    - concerns: list of specific concerns
-    - recommendation: "allow", "block", or "warn"
-    """
-    
-    response = client.messages.create(
-        model="claude-3-5-haiku-20241022",
-        max_tokens=200,
-        messages=[{"role": "user", "content": analysis_prompt}]
-    )
-    
-    return json.loads(response.content[0].text)
-
-input_data = json.loads(sys.stdin.read())
-prompt = input_data.get('prompt', '')
-
-# Analyze prompt
-analysis = analyze_prompt_intent(prompt)
-
-if analysis['recommendation'] == 'block':
-    print(f"Blocked: {', '.join(analysis['concerns'])}", file=sys.stderr)
-    sys.exit(2)
-elif analysis['recommendation'] == 'warn':
-    # Add warning as context
-    print(f"⚠️  Caution: {', '.join(analysis['concerns'])}")
-    print("Please ensure you understand the implications.")
-    print("---")
-
-sys.exit(0)
-```
-
-## Configuration Options
-
-The UserPromptSubmit hook in this codebase supports several command-line flags:
-
-- **--validate**: Enable prompt validation against security patterns
-- **--log-only**: Only log prompts without any validation or blocking
-- **--summarize**: Generate AI summaries of prompts (when integrated with observability)
-
-Example configuration in `.claude/settings.json`:
+`.claude/settings.json` 中的示例配置：
 
 ```json
 {
@@ -330,45 +269,45 @@ Example configuration in `.claude/settings.json`:
 }
 ```
 
-## Best Practices
+## 最佳实践
 
-1. **Fast Execution**: Keep processing minimal as this runs on every prompt
-2. **Clear Messages**: When blocking, provide clear reasons to the user
-3. **Fail Open**: On errors, exit with code 0 to avoid blocking legitimate work
-4. **Privacy**: Be mindful of logging sensitive information
-5. **Context Relevance**: Only add context that's relevant to the prompt
+1. **快速执行**: 保持处理最小化，因为这在每个提示词上运行
+2. **清晰的消息**: 阻止时，向用户提供清晰的原因
+3. **失败开放**: 出错时，使用退出码 0 以避免阻止合法工作
+4. **隐私**: 注意记录敏感信息
+5. **上下文相关性**: 仅添加与提示词相关的上下文
 
-## Integration with Other Hooks
+## 与其他 Hook 的集成
 
-UserPromptSubmit often works in conjunction with other hooks:
+UserPromptSubmit 通常与其他 hook 配合使用：
 
-- **PreToolUse**: UserPromptSubmit can set context that influences tool blocking
-- **Stop**: Can verify that requested tasks in the prompt were completed
-- **Notification**: Can trigger custom notifications based on prompt content
+- **PreToolUse**: UserPromptSubmit 可以设置影响工具阻止的上下文
+- **Stop**: 可以验证提示词中请求的任务是否已完成
+- **Notification**: 可以根据提示词内容触发自定义通知
 
-## Security Considerations
+## 安全考虑
 
-1. **Input Sanitization**: Always validate and sanitize prompt content
-2. **Log Rotation**: Implement log rotation to prevent unbounded growth
-3. **Sensitive Data**: Consider redacting sensitive information in logs
-4. **Rate Limiting**: Consider implementing rate limiting for repeated prompts
+1. **输入清理**: 始终验证和清理提示词内容
+2. **日志轮转**: 实施日志轮转以防止无限增长
+3. **敏感数据**: 考虑在日志中编辑敏感信息
+4. **速率限制**: 考虑对重复提示词实施速率限制
 
-## Troubleshooting
+## 故障排除
 
-Common issues and solutions:
+常见问题和解决方案：
 
-1. **Hook Not Firing**: Ensure the hook is properly configured in settings.json
-2. **Blocking Not Working**: Verify you're using exit code 2 with stderr
-3. **Context Not Added**: Ensure you're printing to stdout, not stderr
-4. **JSON Errors**: Always handle JSON parsing errors gracefully
+1. **Hook 未触发**: 确保 hook 在 settings.json 中正确配置
+2. **阻止不起作用**: 验证你使用的是退出码 2 和 stderr
+3. **上下文未添加**: 确保你打印到 stdout，而不是 stderr
+4. **JSON 错误**: 始终优雅地处理 JSON 解析错误
 
-## Summary
+## 总结
 
-The UserPromptSubmit hook provides a powerful interception point for:
-- Logging all user interactions
-- Enforcing security policies
-- Adding contextual information
-- Preventing dangerous operations
-- Analyzing prompt patterns
+UserPromptSubmit hook 为以下提供了强大的拦截点：
+- 记录所有用户交互
+- 执行安全策略
+- 添加上下文信息
+- 防止危险操作
+- 分析提示词模式
 
-When combined with other Claude Code hooks, it forms a comprehensive system for controlling and monitoring AI assistant behavior.
+与其他 Claude Code hook 结合使用时，它形成了一个全面的系统来控制和监控 AI 助手行为。

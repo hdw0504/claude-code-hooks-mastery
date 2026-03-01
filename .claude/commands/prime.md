@@ -1,4 +1,5 @@
-﻿---
+﻿通过分析代码库结构、文档和 README，为新代理会话加载上下文
+---
 allowed-tools: Bash, Read
 description: 通过分析代码库结构、文档和 README，为新代理会话加载上下文
 ---
@@ -12,7 +13,7 @@ description: 通过分析代码库结构、文档和 README，为新代理会话
 
 ## Read
 - README.md
-- ai_docs/cc_hooks_docs.md
+- ai_docs/cc_hooks_docs.en.md
 - ai_docs/uv-single-file-scripts.md
 - ai_docs/anthropic_custom_slash_commands.md
 - ai_docs/anthropic_docs_subagents.md

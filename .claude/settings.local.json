@@ -1,10 +1,12 @@
 {
   "env": {
     "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "true"
-  },  
+  },
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "Bash(mv:*)",
+      "Bash(ls:*)"
     ]
   }
 }

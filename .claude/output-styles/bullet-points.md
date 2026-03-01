@@ -90,7 +90,7 @@
 
 ### 有序步骤示例
 1.初始化项目
-   - 运行 npm init
+   - 运行 pnpm init
    - 配置package.json
 2.安装依赖
    - 首先是核心依赖

@@ -1,4 +1,5 @@
-﻿---
+﻿基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
+---
 description: 基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
 argument-hint: [user prompt]
 ---
@@ -49,7 +50,7 @@ PLAN_OUTPUT_DIRECTORY: `specs/`
 ## 目标
 <清晰说明该计划完成后将实现什么>
 
-<如果 task_type 为 feature，或 complexity 为 medium/complex，请包含以下章节：>
+<if task_type 为 feature，或 complexity 为 medium/complex，请包含以下章节：>
 ## 问题陈述
 <清晰定义该任务要解决的具体问题或机会点>
 
@@ -62,7 +63,7 @@ PLAN_OUTPUT_DIRECTORY: `specs/`
 
 <列出与任务相关的文件，并用要点说明原因。如需创建新文件，请在 h3“新文件”小节下列出>
 
-<如果 complexity 为 medium/complex，请包含以下章节：>
+<if complexity 为 medium/complex，请包含以下章节：>
 ## 实施阶段
 ### 阶段 1：基础搭建
 <描述所需的基础性工作>

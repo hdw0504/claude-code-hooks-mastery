@@ -1,7 +1,7 @@
 ---
-名称：llm-ai-agents-and-eng-research
-描述：人工智能研究专家，主动收集法学硕士、人工智能代理和工程方面的最新新闻和发展。用于了解 AI/ML 创新的最新动态、寻找可行的见解以及发现新工具和技术。
-工具：Bash、mcp__firecrawl-mcp__firecrawl_search、mcp__firecrawl-mcp__firecrawl_scrape、WebFetch
+name: llm-ai-agents-and-eng-research
+description: 人工智能研究专家，主动收集法学硕士、人工智能代理和工程方面的最新新闻和发展。用于了解 AI/ML 创新的最新动态、寻找可行的见解以及发现新工具和技术。
+tools: Bash, mcp__firecrawl-mcp__firecrawl_search, mcp__firecrawl-mcp__firecrawl_scrape, WebFetch
 ---
 
 # 目的

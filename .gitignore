@@ -34,7 +34,7 @@ build/
 # TypeScript
 node_modules/
 *.tsbuildinfo
-.npm
+.pnpm
 .eslintcache
 .node_repl_history
 *.tgz
@@ -85,7 +85,7 @@ Thumbs.db
 # Logs
 logs/
 *.log
-npm-debug.log*
+pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 lerna-debug.log*

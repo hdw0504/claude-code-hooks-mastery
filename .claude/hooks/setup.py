@@ -93,7 +93,7 @@ def check_dependencies():
     """
     deps_status = {}
 
-    # Check for Node.js / npm
+    # Check for Node.js / pnpm
     try:
         result = subprocess.run(['node', '--version'], capture_output=True, text=True, timeout=5)
         deps_status['node'] = result.stdout.strip() if result.returncode == 0 else None
@@ -137,15 +137,15 @@ def install_project_dependencies():
     # Check for package.json (Node.js)
     if Path('package.json').exists():
         try:
-            # Prefer npm ci for CI environments, npm install otherwise
-            cmd = ['npm', 'ci'] if Path('package-lock.json').exists() else ['npm', 'install']
+            # Prefer pnpm install for all environments
+            cmd = ['pnpm', 'install', '--frozen-lockfile'] if Path('pnpm-lock.yaml').exists() else ['pnpm', 'install']
             result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
             if result.returncode == 0:
-                installed.append('npm dependencies')
+                installed.append('pnpm dependencies')
             else:
-                errors.append(f'npm: {result.stderr[:200]}')
+                errors.append(f'pnpm: {result.stderr[:200]}')
         except Exception as e:
-            errors.append(f'npm: {str(e)}')
+            errors.append(f'pnpm: {str(e)}')
 
     # Check for requirements.txt (Python)
     if Path('requirements.txt').exists():
