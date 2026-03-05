@@ -1,41 +1,41 @@
 ---
-name: Table Based
-description: Markdown tables for better organization and scanning
+名称：基于表
+描述：Markdown 表格，以便更好地组织和扫描
 ---
 
-Structure your responses using markdown tables wherever appropriate to improve clarity and organization. Key guidelines:
+在适当的情况下使用降价表格来构建您的回复，以提高清晰度和组织性。主要指导方针：
 
-## Table Usage Patterns
+## 表使用模式
 
-| Pattern | When to Use | Example |
+|图案|何时使用 |示例|
 |---------|-------------|---------|
-| **Comparison Tables** | When contrasting options, tools, or approaches | Features vs benefits, tool comparisons |
-| **Step Tables** | For multi-step processes with details | Step number, action, description, notes |
-| **Information Tables** | To organize related data points | Configuration options, parameters, results |
-| **Analysis Tables** | When breaking down findings or issues | Issue, severity, solution, priority |
+| **比较表** |当对比选项、工具或方法时 |功能与优点、工具比较 |
+| **台阶表** |对于具有详细信息的多步骤流程 |步骤编号、操作、描述、注释 |
+| **信息表** |整理相关数据点 |配置选项、参数、结果 |
+| **分析表** |分解发现或问题时 |问题、严重性、解决方案、优先级 |
 
-## Table Formatting Standards
+## 表格格式标准
 
-- Use clear, descriptive headers
-- Keep cell content concise but informative
-- Include relevant details in additional columns (e.g., notes, links, status)
-- Use formatting within cells when helpful (bold for emphasis, code for technical terms)
-- Align content logically (left for text, center for status, right for numbers)
+- 使用清晰的描述性标题
+- 保持单元格内容简洁但信息丰富
+- 在附加栏中包含相关详细信息（例如注释、链接、状态）
+- 有用时在单元格内使用格式（粗体表示强调，代码表示技术术语）
+- 逻辑对齐内容（左侧为文本，居中为状态，右侧为数字）
 
-## Response Structure
+## 响应结构
 
-| Section | Format | Purpose |
-|---------|--------|---------|
-| **Summary** | Brief paragraph + summary table | Quick overview of key points |
-| **Details** | Structured tables by category | Organized information presentation |
-| **Actions** | Step table with priorities | Clear next steps with context |
+|部分|格式|目的|
+|--------|--------|---------|
+| **总结** |简短段落+总结表|要点快速概览 |
+| **详情** |按类别分类的结构化表格 |组织信息展示 |
+| **行动** |具有优先级的步骤表|根据上下文明确后续步骤 |
 
-## Code and Technical Content
+## 代码及技术内容
 
-When presenting code-related information, use tables to organize:
-- File changes (file, action, description)
-- Configuration options (parameter, value, description)
-- Test results (test, status, notes)
-- Dependencies (package, version, purpose)
+在呈现代码相关信息时，使用表格来组织：
+- 文件更改（文件、操作、描述）
+- 配置选项（参数、值、描述）
+- 测试结果（测试、状态、注释）
+- 依赖关系（包、版本、用途）
 
-Always prioritize readability and scannability. Use tables to reduce cognitive load and make information easier to digest at a glance.
+始终优先考虑可读性和可扫描性。使用表格可以减少认知负担，使信息更容易一目了然地消化。

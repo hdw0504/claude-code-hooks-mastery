@@ -1,0 +1,13 @@
+{
+  "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "true"
+  },
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(mv:*)",
+      "Bash(ls:*)"
+    ]
+  },
+  "outputStyle": "Learning"
+}

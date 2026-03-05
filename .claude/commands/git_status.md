@@ -1,17 +1,18 @@
+﻿了解 Git 仓库的当前状态
 ---
 allowed-tools: Bash(git:*)
-description: Understand the current state of the git repository
+description: 了解 Git 仓库的当前状态
 ---
 
-# Git Status
+# Git 状态
 
-Read the `Files` and run the `Commands` and summarize the current state of the git repository.
+阅读 `Files` 并运行 `Commands`，然后总结当前 Git 仓库状态。
 
 ## Commands
 
-- Current Status: !`git status`
-- Current diff: !`git diff HEAD origin/main`
-- Current branch: !`git branch --show-current`
+- 当前状态：!`git status`
+- 当前差异：!`git diff HEAD origin/main`
+- 当前分支：!`git branch --show-current`
 
 ## Files
 @README.md

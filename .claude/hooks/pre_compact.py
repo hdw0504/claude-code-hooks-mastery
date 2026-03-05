@@ -6,6 +6,20 @@
 # ]
 # ///
 
+"""
+PreCompact Hook 脚本。
+
+功能概述：
+1. 在上下文压缩前记录事件输入，便于追踪压缩触发原因。
+2. 可选备份当前 transcript，防止压缩后信息难以回溯。
+3. 在 `--verbose` 模式下输出压缩前提示信息。
+
+函数作用：
+- `log_pre_compact`: 将原始输入追加写入 `logs/pre_compact.json`。
+- `backup_transcript`: 按时间戳备份 transcript 到 `logs/transcript_backups/`。
+- `main`: 解析参数、读取输入、执行日志/备份并输出可选提示。
+"""
+
 import argparse
 import json
 import os
@@ -21,7 +35,7 @@ except ImportError:
 
 
 def log_pre_compact(input_data):
-    """Log pre-compact event to logs directory."""
+    """记录 PreCompact 事件到日志目录。"""
     # Ensure logs directory exists
     log_dir = Path("logs")
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -46,7 +60,16 @@ def log_pre_compact(input_data):
 
 
 def backup_transcript(transcript_path, trigger):
-    """Create a backup of the transcript before compaction."""
+    """
+    在压缩前备份 transcript 文件。
+
+    Args:
+        transcript_path: 原始 transcript 路径。
+        trigger: 触发类型（如 manual / auto）。
+
+    Returns:
+        str | None: 备份文件路径；失败时返回 None。
+    """
     try:
         if not os.path.exists(transcript_path):
             return
@@ -71,6 +94,15 @@ def backup_transcript(transcript_path, trigger):
 
 
 def main():
+    """
+    PreCompact 事件主入口。
+
+    主要步骤：
+    1. 读取参数与 stdin JSON。
+    2. 写入事件日志。
+    3. 根据开关执行 transcript 备份。
+    4. 可选输出可读提示，帮助排查压缩触发场景。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

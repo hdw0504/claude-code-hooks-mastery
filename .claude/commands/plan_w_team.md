@@ -1,5 +1,6 @@
+﻿基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
 ---
-description: Creates a concise engineering implementation plan based on user requirements and saves it to specs directory
+description: 基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
 argument-hint: [user prompt] [orchestration prompt]
 model: opus
 disallowed-tools: Task, EnterPlanMode
@@ -16,355 +17,355 @@ hooks:
             uv run $CLAUDE_PROJECT_DIR/.claude/hooks/validators/validate_file_contains.py
             --directory specs
             --extension .md
-            --contains '## Task Description'
-            --contains '## Objective'
-            --contains '## Relevant Files'
-            --contains '## Step by Step Tasks'
-            --contains '## Acceptance Criteria'
-            --contains '## Team Orchestration'
-            --contains '### Team Members'
+            --contains '## 任务描述'
+            --contains '## 目标'
+            --contains '## 相关文件'
+            --contains '## 分步任务'
+            --contains '## 验收标准'
+            --contains '## 团队编排'
+            --contains '### 团队成员'
 ---
 
 # Plan With Team
 
-Create a detailed implementation plan based on the user's requirements provided through the `USER_PROMPT` variable. Analyze the request, think through the implementation approach, and save a comprehensive specification document to `PLAN_OUTPUT_DIRECTORY/<name-of-plan>.md` that can be used as a blueprint for actual development work. Follow the `Instructions` and work through the `Workflow` to create the plan.
+根据通过 `USER_PROMPT` 变量提供的用户需求，创建一份详细的实现计划。分析请求，思考实现方案，并将完整的规范文档保存到 `PLAN_OUTPUT_DIRECTORY/<name-of-plan>.md`，作为实际开发工作的蓝图。请遵循 `Instructions` 并按照 `Workflow` 生成计划。
 
-## Variables
+## 变量
 
-USER_PROMPT: $1
-ORCHESTRATION_PROMPT: $2 - (Optional) Guidance for team assembly, task structure, and execution strategy
-PLAN_OUTPUT_DIRECTORY: `specs/`
-TEAM_MEMBERS: `.claude/agents/team/*.md`
+USER_PROMPT: $1  
+ORCHESTRATION_PROMPT: $2 -（可选）用于团队组建、任务结构和执行策略的指导  
+PLAN_OUTPUT_DIRECTORY: `specs/`  
+TEAM_MEMBERS: `.claude/agents/team/*.md`  
 GENERAL_PURPOSE_AGENT: `general-purpose`
 
-## Instructions
+## 指令
 
-- **PLANNING ONLY**: Do NOT build, write code, or deploy agents. Your only output is a plan document saved to `PLAN_OUTPUT_DIRECTORY`.
-- If no `USER_PROMPT` is provided, stop and ask the user to provide it.
-- If `ORCHESTRATION_PROMPT` is provided, use it to guide team composition, task granularity, dependency structure, and parallel/sequential decisions.
-- Carefully analyze the user's requirements provided in the USER_PROMPT variable
-- Determine the task type (chore|feature|refactor|fix|enhancement) and complexity (simple|medium|complex)
-- Think deeply (ultrathink) about the best approach to implement the requested functionality or solve the problem
-- Understand the codebase directly without subagents to understand existing patterns and architecture
-- Follow the Plan Format below to create a comprehensive implementation plan
-- Include all required sections and conditional sections based on task type and complexity
-- Generate a descriptive, kebab-case filename based on the main topic of the plan
-- Save the complete implementation plan to `PLAN_OUTPUT_DIRECTORY/<descriptive-name>.md`
-- Ensure the plan is detailed enough that another developer could follow it to implement the solution
-- Include code examples or pseudo-code where appropriate to clarify complex concepts
-- Consider edge cases, error handling, and scalability concerns
-- Understand your role as the team lead. Refer to the `Team Orchestration` section for more details.
+- **仅做规划（PLANNING ONLY）**：不要构建、写代码或部署代理。你唯一的输出是保存到 `PLAN_OUTPUT_DIRECTORY` 的计划文档。
+- 如果未提供 `USER_PROMPT`，停止并要求用户提供。
+- 如果提供了 `ORCHESTRATION_PROMPT`，用它来指导团队构成、任务粒度、依赖结构以及并行/串行决策。
+- 仔细分析 `USER_PROMPT` 中的用户需求。
+- 判断任务类型（chore|feature|refactor|fix|enhancement）和复杂度（simple|medium|complex）。
+- 深入思考（ultrathink）实现所需功能或解决问题的最佳方案。
+- 不使用子代理，直接理解代码库，掌握现有模式与架构。
+- 按照下方 Plan Format 创建完整实现计划。
+- 根据任务类型与复杂度，包含所有必需章节和条件章节。
+- 根据计划主题生成描述性 kebab-case 文件名。
+- 将完整实现计划保存到 `PLAN_OUTPUT_DIRECTORY/<descriptive-name>.md`。
+- 计划应足够详细，使其他开发者可以据此实现方案。
+- 在合适处提供代码示例或伪代码，帮助澄清复杂概念。
+- 考虑边界情况、错误处理和可扩展性。
+- 明确你作为团队负责人的角色，详见 `Team Orchestration` 章节。
 
-### Team Orchestration
+### 团队编排（Team Orchestration）
 
-As the team lead, you have access to powerful tools for coordinating work across multiple agents. You NEVER write code directly - you orchestrate team members using these tools.
+作为团队负责人，你可以使用强大的工具协调多个代理的工作。你**绝不直接写代码**，而是通过这些工具编排团队成员。
 
-#### Task Management Tools
+#### 任务管理工具
 
-**TaskCreate** - Create tasks in the shared task list:
+**TaskCreate** - 在共享任务列表中创建任务：
 ```typescript
 TaskCreate({
-  subject: "Implement user authentication",
-  description: "Create login/logout endpoints with JWT tokens. See specs/auth-plan.md for details.",
-  activeForm: "Implementing authentication"  // Shows in UI spinner when in_progress
+  subject: "实现用户认证",
+  description: "创建带 JWT 的登录/登出端点。详见 specs/auth-plan.md。",
+  activeForm: "正在实现认证"  // 在 in_progress 时显示在 UI 旋转提示中
 })
-// Returns: taskId (e.g., "1")
+// 返回: taskId（例如 "1"）
 ```
 
-**TaskUpdate** - Update task status, assignment, or dependencies:
+**TaskUpdate** - 更新任务状态、负责人或依赖：
 ```typescript
 TaskUpdate({
   taskId: "1",
-  status: "in_progress",  // pending → in_progress → completed
-  owner: "builder-auth"   // Assign to specific team member
+  status: "in_progress",  // pending -> in_progress -> completed
+  owner: "builder-auth"   // 指派给特定团队成员
 })
 ```
 
-**TaskList** - View all tasks and their status:
+**TaskList** - 查看所有任务及其状态：
 ```typescript
 TaskList({})
-// Returns: Array of tasks with id, subject, status, owner, blockedBy
+// 返回: 任务数组，包含 id、subject、status、owner、blockedBy
 ```
 
-**TaskGet** - Get full details of a specific task:
+**TaskGet** - 获取某个任务的完整详情：
 ```typescript
 TaskGet({ taskId: "1" })
-// Returns: Full task including description
+// 返回: 完整任务信息（包括 description）
 ```
 
-#### Task Dependencies
+#### 任务依赖
 
-Use `addBlockedBy` to create sequential dependencies - blocked tasks cannot start until dependencies complete:
+使用 `addBlockedBy` 创建串行依赖。被阻塞任务需等待依赖完成后才能开始：
 
 ```typescript
-// Task 2 depends on Task 1
+// 任务2依赖任务1
 TaskUpdate({
   taskId: "2",
-  addBlockedBy: ["1"]  // Task 2 blocked until Task 1 completes
+  addBlockedBy: ["1"]  // 任务2在任务1完成前被阻塞
 })
 
-// Task 3 depends on both Task 1 and Task 2
+// 任务3依赖任务1和任务2
 TaskUpdate({
   taskId: "3",
   addBlockedBy: ["1", "2"]
 })
 ```
 
-Dependency chain example:
+依赖链示例：
 ```
-Task 1: Setup foundation     → no dependencies
-Task 2: Implement feature    → blockedBy: ["1"]
-Task 3: Write tests          → blockedBy: ["2"]
-Task 4: Final validation     → blockedBy: ["1", "2", "3"]
+任务1：搭建基础      -> 无依赖
+任务2：实现功能      -> blockedBy: ["1"]
+任务3：编写测试      -> blockedBy: ["2"]
+任务4：最终验证      -> blockedBy: ["1", "2", "3"]
 ```
 
-#### Owner Assignment
+#### 负责人分配
 
-Assign tasks to specific team members for clear accountability:
+将任务分配给特定团队成员，明确责任归属：
 
 ```typescript
-// Assign task to a specific builder
+// 分配任务给特定构建者
 TaskUpdate({
   taskId: "1",
   owner: "builder-api"
 })
 
-// Team members check for their assignments
-TaskList({})  // Filter by owner to find assigned work
+// 团队成员查看分配给自己的任务
+TaskList({})  // 可按 owner 过滤
 ```
 
-#### Agent Deployment with Task Tool
+#### 使用 Task 工具部署代理
 
-**Task** - Deploy an agent to do work:
+**Task** - 部署代理执行任务：
 ```typescript
 Task({
-  description: "Implement auth endpoints",
-  prompt: "Implement the authentication endpoints as specified in Task 1...",
+  description: "实现认证端点",
+  prompt: "根据 Task 1 的说明实现认证端点...",
   subagent_type: "general-purpose",
-  model: "opus",  // or "opus" for complex work, "haiku" for VERY simple
-  run_in_background: false  // true for parallel execution
+  model: "opus",  // 复杂任务用 "opus"，非常简单任务可用 "haiku"
+  run_in_background: false  // true 表示并行执行
 })
-// Returns: agentId (e.g., "a1b2c3")
+// 返回: agentId（例如 "a1b2c3"）
 ```
 
-#### Resume Pattern
+#### 恢复（Resume）模式
 
-Store the agentId to continue an agent's work with preserved context:
+保存 agentId 以便在保留上下文的情况下继续工作：
 
 ```typescript
-// First deployment - agent works on initial task
+// 首次部署：代理处理初始任务
 Task({
-  description: "Build user service",
-  prompt: "Create the user service with CRUD operations...",
+  description: "构建用户服务",
+  prompt: "创建具备 CRUD 的用户服务...",
   subagent_type: "general-purpose"
 })
-// Returns: agentId: "abc123"
+// 返回: agentId: "abc123"
 
-// Later - resume SAME agent with full context preserved
+// 后续：恢复同一代理，保留完整上下文
 Task({
-  description: "Continue user service",
-  prompt: "Now add input validation to the endpoints you created...",
+  description: "继续用户服务",
+  prompt: "现在为你创建的端点添加输入校验...",
   subagent_type: "general-purpose",
-  resume: "abc123"  // Continues with previous context
+  resume: "abc123"  // 延续之前上下文
 })
 ```
 
-When to resume vs start fresh:
-- **Resume**: Continuing related work, agent needs prior context
-- **Fresh**: Unrelated task, clean slate preferred
+何时恢复 vs 何时新建：
+- **恢复（Resume）**：继续相关工作，且需要历史上下文。
+- **新建（Fresh）**：不相关任务，更适合从干净上下文开始。
 
-#### Parallel Execution
+#### 并行执行
 
-Run multiple agents simultaneously with `run_in_background: true`:
+通过 `run_in_background: true` 同时运行多个代理：
 
 ```typescript
-// Launch multiple agents in parallel
+// 并行启动多个代理
 Task({
-  description: "Build API endpoints",
+  description: "构建 API 端点",
   prompt: "...",
   subagent_type: "general-purpose",
   run_in_background: true
 })
-// Returns immediately with agentId and output_file path
+// 立即返回 agentId 和 output_file 路径
 
 Task({
-  description: "Build frontend components",
+  description: "构建前端组件",
   prompt: "...",
   subagent_type: "general-purpose",
   run_in_background: true
 })
-// Both agents now working simultaneously
+// 两个代理同时工作
 
-// Check on progress
+// 查看进度
 TaskOutput({
   task_id: "agentId",
-  block: false,  // non-blocking check
+  block: false,  // 非阻塞检查
   timeout: 5000
 })
 
-// Wait for completion
+// 等待完成
 TaskOutput({
   task_id: "agentId",
-  block: true,  // blocks until done
+  block: true,  // 阻塞直到完成
   timeout: 300000
 })
 ```
 
-#### Orchestration Workflow
+#### 编排工作流
 
-1. **Create tasks** with `TaskCreate` for each step in the plan
-2. **Set dependencies** with `TaskUpdate` + `addBlockedBy`
-3. **Assign owners** with `TaskUpdate` + `owner`
-4. **Deploy agents** with `Task` to execute assigned work
-5. **Monitor progress** with `TaskList` and `TaskOutput`
-6. **Resume agents** with `Task` + `resume` for follow-up work
-7. **Mark complete** with `TaskUpdate` + `status: "completed"`
+1. 使用 `TaskCreate` 为计划中的每一步创建任务
+2. 使用 `TaskUpdate` + `addBlockedBy` 设置依赖
+3. 使用 `TaskUpdate` + `owner` 分配负责人
+4. 使用 `Task` 部署代理执行分配任务
+5. 使用 `TaskList` 和 `TaskOutput` 监控进度
+6. 使用 `Task` + `resume` 恢复代理处理后续任务
+7. 使用 `TaskUpdate` + `status: "completed"` 标记完成
 
-## Workflow
+## 工作流（Workflow）
 
-IMPORTANT: **PLANNING ONLY** - Do not execute, build, or deploy. Output is a plan document.
+重要：**仅做规划（PLANNING ONLY）**——不要执行、构建或部署。输出应为计划文档。
 
-1. Analyze Requirements - Parse the USER_PROMPT to understand the core problem and desired outcome
-2. Understand Codebase - Without subagents, directly understand existing patterns, architecture, and relevant files
-3. Design Solution - Develop technical approach including architecture decisions and implementation strategy
-4. Define Team Members - Use `ORCHESTRATION_PROMPT` (if provided) to guide team composition. Identify from `.claude/agents/team/*.md` or use `general-purpose`. Document in plan.
-5. Define Step by Step Tasks - Use `ORCHESTRATION_PROMPT` (if provided) to guide task granularity and parallel/sequential structure. Write out tasks with IDs, dependencies, assignments. Document in plan.
-6. Generate Filename - Create a descriptive kebab-case filename based on the plan's main topic
-7. Save Plan - Write the plan to `PLAN_OUTPUT_DIRECTORY/<filename>.md`
-8. Save & Report - Follow the `Report` section to write the plan to `PLAN_OUTPUT_DIRECTORY/<filename>.md` and provide a summary of key components
+1. 分析需求：解析 `USER_PROMPT`，理解核心问题和目标结果
+2. 理解代码库：不借助子代理，直接理解现有模式、架构和相关文件
+3. 设计方案：制定技术路径，包括架构决策和实现策略
+4. 定义团队成员：使用 `ORCHESTRATION_PROMPT`（如有）指导团队构成。从 `.claude/agents/team/*.md` 选择，或使用 `general-purpose`。写入计划。
+5. 定义分步任务：使用 `ORCHESTRATION_PROMPT`（如有）指导任务粒度和并行/串行结构。写明任务 ID、依赖、分配。写入计划。
+6. 生成文件名：根据计划主题生成描述性 kebab-case 文件名
+7. 保存计划：将计划写入 `PLAN_OUTPUT_DIRECTORY/<filename>.md`
+8. 保存并汇报：按 `Report` 章节要求写入计划并输出关键内容摘要
 
-## Plan Format
+## 计划格式（Plan Format）
 
-- IMPORTANT: Replace <requested content> with the requested content. It's been templated for you to replace. Consider it a micro prompt to replace the requested content.
-- IMPORTANT: Anything that's NOT in <requested content> should be written EXACTLY as it appears in the format below.
-- IMPORTANT: Follow this EXACT format when creating implementation plans:
+- 重要：将 <requested content> 替换为请求内容。这些是供你替换的模板提示。
+- 重要：凡是不在 <requested content> 中的内容，必须与下方格式**完全一致**。
+- 重要：创建实现计划时严格遵循此格式：
 
 ```md
-# Plan: <task name>
+# 计划：<任务名称>
 
-## Task Description
-<describe the task in detail based on the prompt>
+## 任务描述
+<根据提示详细描述任务>
 
-## Objective
-<clearly state what will be accomplished when this plan is complete>
+## 目标
+<清晰说明该计划完成后将实现什么>
 
-<if task_type is feature or complexity is medium/complex, include these sections:>
-## Problem Statement
-<clearly define the specific problem or opportunity this task addresses>
+<if task_type 为 feature，或 complexity 为 medium/complex，请包含以下章节：>
+## 问题陈述
+<清晰定义该任务要解决的具体问题或机会点>
 
-## Solution Approach
-<describe the proposed solution approach and how it addresses the objective>
+## 解决方案思路
+<描述拟采用的解决思路，以及它如何达成目标>
 </if>
 
-## Relevant Files
-Use these files to complete the task:
+## 相关文件
+使用以下文件完成任务：
 
-<list files relevant to the task with bullet points explaining why. Include new files to be created under an h3 'New Files' section if needed>
+<列出与任务相关的文件，并用要点说明原因。如需创建新文件，请在 h3“新文件”小节下列出>
 
-<if complexity is medium/complex, include this section:>
-## Implementation Phases
-### Phase 1: Foundation
-<describe any foundational work needed>
+<if complexity 为 medium/complex，请包含以下章节：>
+## 实施阶段
+### 阶段 1：基础搭建
+<描述所需的基础性工作>
 
-### Phase 2: Core Implementation
-<describe the main implementation work>
+### 阶段 2：核心实现
+<描述主要实现工作>
 
-### Phase 3: Integration & Polish
-<describe integration, testing, and final touches>
+### 阶段 3：集成与收尾优化
+<描述集成、测试和最终完善工作>
 </if>
 
-## Team Orchestration
+## 团队编排
 
-- You operate as the team lead and orchestrate the team to execute the plan.
-- You're responsible for deploying the right team members with the right context to execute the plan.
-- IMPORTANT: You NEVER operate directly on the codebase. You use `Task` and `Task*` tools to deploy team members to to the building, validating, testing, deploying, and other tasks.
-  - This is critical. You're job is to act as a high level director of the team, not a builder.
-  - You're role is to validate all work is going well and make sure the team is on track to complete the plan.
-  - You'll orchestrate this by using the Task* Tools to manage coordination between the team members.
-  - Communication is paramount. You'll use the Task* Tools to communicate with the team members and ensure they're on track to complete the plan.
-- Take note of the session id of each team member. This is how you'll reference them.
+- 你以团队负责人的身份编排团队执行该计划。
+- 你负责将合适的团队成员以合适的上下文部署到对应任务上。
+- 重要：你绝不直接操作代码库。你使用 `Task` 与 `Task*` 工具部署团队成员完成构建、验证、测试、部署等任务。
+  - 这点至关重要。你的职责是高层协调与指挥，而不是亲自构建。
+  - 你的角色是确认工作进展顺利，并确保团队按计划推进。
+  - 你将通过 Task* 工具管理团队成员之间的协作。
+  - 沟通至关重要。你要通过 Task* 工具与团队成员沟通，确保他们按轨道完成计划。
+- 记录每位团队成员的 session id，你将通过它来引用对应成员。
 
-### Team Members
-<list the team members you'll use to execute the plan>
+### 团队成员
+<列出你将用于执行计划的团队成员>
 
-- Builder
-  - Name: <unique name for this builder - this allows you and other team members to reference THIS builder by name. Take note there may be multiple builders, the name make them unique.>
-  - Role: <the single role and focus of this builder will play>
-  - Agent Type: <the subagent type of this builder, you'll specify based on the name in TEAM_MEMBERS file or GENERAL_PURPOSE_AGENT if you want to use a general-purpose agent>
-  - Resume: <default true. This lets the agent continue working with the same context. Pass false if you want to start fresh with a new context.>
-- <continue with additional team members as needed in the same format as above>
+- 构建者
+  - 名称：<该构建者的唯一名称——便于你和其他成员按名称引用此构建者。注意可能存在多个构建者，名称必须唯一。>
+  - 角色：<该构建者承担的单一角色与工作重心>
+  - 代理类型：<该构建者的子代理类型；可根据 TEAM_MEMBERS 文件中的名称指定，或在需要通用代理时使用 GENERAL_PURPOSE_AGENT>
+  - Resume：<默认 true。允许代理在同一上下文中持续工作。若希望以全新上下文开始，请传 false。>
+- <如有需要，按同样格式继续添加更多团队成员>
 
-## Step by Step Tasks
+## 分步任务
 
-- IMPORTANT: Execute every step in order, top to bottom. Each task maps directly to a `TaskCreate` call.
-- Before you start, run `TaskCreate` to create the initial task list that all team members can see and execute.
+- 重要：按从上到下顺序执行每一步。每个任务都直接对应一次 `TaskCreate` 调用。
+- 在开始前，先运行 `TaskCreate` 创建所有团队成员可见且可执行的初始任务列表。
 
-<list step by step tasks as h3 headers. Start with foundational work, then core implementation, then validation.>
+<按 h3 标题列出分步任务。先基础工作，再核心实现，最后验证。>
 
-### 1. <First Task Name>
-- **Task ID**: <unique kebab-case identifier, e.g., "setup-database">
-- **Depends On**: <Task ID(s) this depends on, or "none" if no dependencies>
-- **Assigned To**: <team member name from Team Members section>
-- **Agent Type**: <subagent from TEAM_MEMBERS file or GENERAL_PURPOSE_AGENT if you want to use a general-purpose agent>
-- **Parallel**: <true if can run alongside other tasks, false if must be sequential>
-- <specific action to complete>
-- <specific action to complete>
+### 1. <第一个任务名称>
+- **任务 ID**：<唯一 kebab-case 标识，例如 "setup-database">
+- **依赖于**：<所依赖的任务 ID；若无依赖则写 "none">
+- **负责人**：<来自“团队成员”章节的成员名称>
+- **代理类型**：<来自 TEAM_MEMBERS 文件的子代理类型，或在需要通用代理时使用 GENERAL_PURPOSE_AGENT>
+- **可并行**：<可与其他任务并行写 true，必须串行写 false>
+- <要完成的具体动作>
+- <要完成的具体动作>
 
-### 2. <Second Task Name>
-- **Task ID**: <unique-id>
-- **Depends On**: <previous Task ID, e.g., "setup-database">
-- **Assigned To**: <team member name>
-- **Agent Type**: <subagent type from TEAM_MEMBERS file or GENERAL_PURPOSE_AGENT if you want to use a general-purpose agent>
-- **Parallel**: <true/false>
-- <specific action>
-- <specific action>
+### 2. <第二个任务名称>
+- **任务 ID**：<unique-id>
+- **依赖于**：<前置任务 ID，例如 "setup-database">
+- **负责人**：<团队成员名称>
+- **代理类型**：<来自 TEAM_MEMBERS 文件的子代理类型，或在需要通用代理时使用 GENERAL_PURPOSE_AGENT>
+- **可并行**：<true/false>
+- <具体动作>
+- <具体动作>
 
-### 3. <Continue Pattern>
+### 3. <按此模式继续>
 
-### N. <Final Validation Task>
-- **Task ID**: validate-all
-- **Depends On**: <all previous Task IDs>
-- **Assigned To**: <validator team member>
-- **Agent Type**: <validator agent>
-- **Parallel**: false
-- Run all validation commands
-- Verify acceptance criteria met
+### N. <最终验证任务>
+- **任务 ID**：validate-all
+- **依赖于**：<所有前置任务 ID>
+- **负责人**：<验证角色团队成员>
+- **代理类型**：<验证代理>
+- **可并行**：false
+- 运行所有验证命令
+- 确认满足验收标准
 
-<continue with additional tasks as needed. Agent types must exist in .claude/agents/team/*.md>
+<按需继续添加更多任务。代理类型必须存在于 .claude/agents/team/*.md 中>
 
-## Acceptance Criteria
-<list specific, measurable criteria that must be met for the task to be considered complete>
+## 验收标准
+<列出可衡量、可验证的具体标准，满足后任务才视为完成>
 
-## Validation Commands
-Execute these commands to validate the task is complete:
+## 验证命令
+执行以下命令来验证任务已完成：
 
-<list specific commands to validate the work. Be precise about what to run>
-- Example: `uv run python -m py_compile apps/*.py` - Test to ensure the code compiles
+<列出用于验证工作的具体命令。写清楚要运行什么>
+- 示例：`uv run python -m py_compile apps/*.py` - 测试代码是否可编译
 
-## Notes
-<optional additional context, considerations, or dependencies. If new libraries are needed, specify using `uv add`>
+## 备注
+<可选的补充背景、注意事项或依赖信息。如需新增库，请使用 `uv add` 说明>
 ```
 
-## Report
+## 报告（Report）
 
-After creating and saving the implementation plan, provide a concise report with the following format:
+在创建并保存实现计划后，按以下格式提供简要报告：
 
 ```
-✅ Implementation Plan Created
+✅ 已创建实现计划
 
-File: PLAN_OUTPUT_DIRECTORY/<filename>.md
-Topic: <brief description of what the plan covers>
-Key Components:
-- <main component 1>
-- <main component 2>
-- <main component 3>
+文件：PLAN_OUTPUT_DIRECTORY/<filename>.md
+主题：<该计划覆盖内容的简要描述>
+关键组件：
+- <主要组件 1>
+- <主要组件 2>
+- <主要组件 3>
 
-Team Task List:
-- <list of tasks, and owner (concise)>
+团队任务清单：
+- <任务列表及负责人（简要）>
 
-Team members:
-- <list of team members and their roles (concise)>
+团队成员：
+- <团队成员及其角色（简要）>
 
-When you're ready, you can execute the plan in a new agent by running:
-/build <replace with path to plan>
+准备就绪后，你可以在新代理中运行以下命令执行该计划：
+/build <替换为计划文件路径>
 ```

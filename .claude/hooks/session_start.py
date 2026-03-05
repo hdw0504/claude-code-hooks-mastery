@@ -6,6 +6,23 @@
 # ]
 # ///
 
+"""
+SessionStart Hook 脚本。
+
+功能概述：
+1. 在会话开始/恢复时记录输入事件，形成启动审计日志。
+2. 可选汇总开发上下文（时间、分支、未提交变更、项目上下文文件、近期 Issue）。
+3. 通过 `hookSpecificOutput.additionalContext` 将上下文注入 Claude 会话。
+4. 可选触发 TTS 播报，提示当前会话来源（startup/resume/clear）。
+
+函数作用：
+- `log_session_start`: 将 SessionStart 原始输入写入日志。
+- `get_git_status`: 获取当前分支与未提交文件数量。
+- `get_recent_issues`: 若可用则读取最近 GitHub Issue 列表。
+- `load_development_context`: 组合并裁剪会话所需上下文文本。
+- `main`: 参数解析、日志、上下文输出与可选语音播报。
+"""
+
 import argparse
 import json
 import os
@@ -22,7 +39,7 @@ except ImportError:
 
 
 def log_session_start(input_data):
-    """Log session start event to logs directory."""
+    """记录 SessionStart 事件到日志目录。"""
     # Ensure logs directory exists
     log_dir = Path("logs")
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -47,7 +64,14 @@ def log_session_start(input_data):
 
 
 def get_git_status():
-    """Get current git status information."""
+    """
+    获取 Git 基础状态信息。
+
+    Returns:
+        tuple[str | None, int | None]:
+            (当前分支名, 未提交变更文件数)。
+            若执行失败则返回 (None, None)。
+    """
     try:
         # Get current branch
         branch_result = subprocess.run(
@@ -77,7 +101,12 @@ def get_git_status():
 
 
 def get_recent_issues():
-    """Get recent GitHub issues if gh CLI is available."""
+    """
+    获取最近的 GitHub 开放 Issue 列表（依赖 gh CLI）。
+
+    Returns:
+        str | None: issue 列表文本；不可用时返回 None。
+    """
     try:
         # Check if gh is available
         gh_check = subprocess.run(['which', 'gh'], capture_output=True)
@@ -99,7 +128,15 @@ def get_recent_issues():
 
 
 def load_development_context(source):
-    """Load relevant development context based on session source."""
+    """
+    根据会话来源加载开发上下文并拼接为单个文本块。
+
+    Args:
+        source: 会话来源（startup/resume/clear 等）。
+
+    Returns:
+        str: 可直接注入 additionalContext 的上下文文本。
+    """
     context_parts = []
     
     # Add timestamp
@@ -142,6 +179,15 @@ def load_development_context(source):
 
 
 def main():
+    """
+    SessionStart 事件主入口。
+
+    执行逻辑：
+    1. 解析参数与 Hook 输入；
+    2. 写 SessionStart 日志；
+    3. 按需输出 additionalContext；
+    4. 按需调用 TTS 播报会话状态。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

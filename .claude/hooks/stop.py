@@ -6,6 +6,22 @@
 # ]
 # ///
 
+"""
+Stop Hook 脚本。
+
+功能概述：
+1. 在 Claude 响应完成时记录 Stop 事件日志。
+2. 可选将 transcript（jsonl）转换为 `logs/chat.json`，便于检索。
+3. 可选通过 TTS 播报完成提示，文案优先由 LLM 生成，失败再回退预设短句。
+
+函数作用：
+- `get_completion_messages`: 提供本地回退完成提示语列表。
+- `get_tts_script_path`: 按可用能力选择 TTS 脚本实现。
+- `get_llm_completion_message`: 依次尝试 OpenAI/Anthropic/Ollama 生成播报文案。
+- `announce_completion`: 调用 TTS 播报最终完成文案。
+- `main`: 参数解析、事件落日志、可选 transcript 转换与播报。
+"""
+
 import argparse
 import json
 import os
@@ -23,7 +39,7 @@ except ImportError:
 
 
 def get_completion_messages():
-    """Return list of friendly completion messages."""
+    """返回本地回退用的完成提示语列表。"""
     return [
         "Work complete!",
         "All done!",
@@ -35,8 +51,12 @@ def get_completion_messages():
 
 def get_tts_script_path():
     """
-    Determine which TTS script to use based on available API keys.
-    Priority order: ElevenLabs > OpenAI > pyttsx3
+    选择可用 TTS 脚本路径。
+
+    优先级：
+    1. ElevenLabs
+    2. OpenAI
+    3. pyttsx3（本地）
     """
     # Get current script directory and construct utils/tts path
     script_dir = Path(__file__).parent
@@ -64,11 +84,16 @@ def get_tts_script_path():
 
 def get_llm_completion_message():
     """
-    Generate completion message using available LLM services.
-    Priority order: OpenAI > Anthropic > Ollama > fallback to random message
-    
+    生成完成播报文案。
+
+    优先级：
+    1. OpenAI
+    2. Anthropic
+    3. Ollama
+    4. 回退到本地随机短句
+
     Returns:
-        str: Generated or fallback completion message
+        str: 最终可播报的完成文案。
     """
     # Get current script directory and construct utils/llm path
     script_dir = Path(__file__).parent
@@ -129,7 +154,13 @@ def get_llm_completion_message():
     return random.choice(messages)
 
 def announce_completion():
-    """Announce completion using the best available TTS service."""
+    """
+    使用最佳可用 TTS 能力播报任务完成。
+
+    说明：
+    - 若无可用 TTS 脚本则直接返回；
+    - 任何子进程异常均静默处理，避免影响主流程。
+    """
     try:
         tts_script = get_tts_script_path()
         if not tts_script:
@@ -155,6 +186,14 @@ def announce_completion():
 
 
 def main():
+    """
+    Stop 事件主入口。
+
+    执行内容：
+    1. 记录 Stop 事件；
+    2. 按需导出 `chat.json`；
+    3. 按需触发完成播报。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

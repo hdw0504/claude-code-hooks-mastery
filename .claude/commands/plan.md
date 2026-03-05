@@ -1,123 +1,124 @@
+﻿基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
 ---
-description: Creates a concise engineering implementation plan based on user requirements and saves it to specs directory
+description: 基于用户需求创建简洁的工程实现计划，并保存到 specs 目录
 argument-hint: [user prompt]
 ---
 
-# Quick Plan
+# 快速计划（Quick Plan）
 
-Create a detailed implementation plan based on the user's requirements provided through the `USER_PROMPT` variable. Analyze the request, think through the implementation approach, and save a comprehensive specification document to `PLAN_OUTPUT_DIRECTORY/<name-of-plan>.md` that can be used as a blueprint for actual development work. Follow the `Instructions` and work through the `Workflow` to create the plan.
+根据通过 `USER_PROMPT` 变量提供的用户需求，创建一份详细的实现计划。分析请求，思考实现方案，并将完整的规范文档保存到 `PLAN_OUTPUT_DIRECTORY/<name-of-plan>.md`，作为实际开发工作的蓝图。请遵循 `Instructions` 并按 `Workflow` 执行。
 
-## Variables
+## 变量
 
 USER_PROMPT: $1
 PLAN_OUTPUT_DIRECTORY: `specs/`
 
-## Instructions
+## 指令 (Instructions)
 
-- IMPORTANT: If no `USER_PROMPT` is provided, stop and ask the user to provide it.
-- Carefully analyze the user's requirements provided in the USER_PROMPT variable
-- Determine the task type (chore|feature|refactor|fix|enhancement) and complexity (simple|medium|complex)
-- Think deeply (ultrathink) about the best approach to implement the requested functionality or solve the problem
-- Understand the codebase directly without subagents to understand existing patterns and architecture
-- Follow the Plan Format below to create a comprehensive implementation plan
-- Include all required sections and conditional sections based on task type and complexity
-- Generate a descriptive, kebab-case filename based on the main topic of the plan
-- Save the complete implementation plan to `PLAN_OUTPUT_DIRECTORY/<descriptive-name>.md`
-- Ensure the plan is detailed enough that another developer could follow it to implement the solution
-- Include code examples or pseudo-code where appropriate to clarify complex concepts
-- Consider edge cases, error handling, and scalability concerns
+- 重要：如果未提供 `USER_PROMPT`，停止并要求用户提供。
+- 仔细分析 USER_PROMPT 中提供的用户需求。
+- 判断任务类型（chore|feature|refactor|fix|enhancement）和复杂度（simple|medium|complex）。
+- 深入思考（ultrathink）实现功能或解决问题的最佳方案。
+- 不使用子代理，直接理解代码库中的现有模式与架构。
+- 按照下方 Plan Format 创建完整实现计划。
+- 根据任务类型与复杂度，包含所有必需章节和条件章节。
+- 根据计划主题生成描述性 kebab-case 文件名。
+- 将完整实现计划保存到 `PLAN_OUTPUT_DIRECTORY/<number>-<descriptive-name>.md`。
+- 计划应足够详细，便于其他开发者据此实施。
+- 在合适处加入代码示例或伪代码以澄清复杂概念。
+- 考虑边界情况、错误处理和可扩展性。
 
-## Workflow
+## 工作流（Workflow）
 
-1. Analyze Requirements - THINK HARD and parse the USER_PROMPT to understand the core problem and desired outcome
-2. Understand Codebase - Without subagents, directly understand existing patterns, architecture, and relevant files
-3. Design Solution - Develop technical approach including architecture decisions and implementation strategy
-4. Document Plan - Structure a comprehensive markdown document with problem statement, implementation steps, and testing approach
-5. Generate Filename - Create a descriptive kebab-case filename based on the plan's main topic
-6. Save & Report - Follow the `Report` section to write the plan to `PLAN_OUTPUT_DIRECTORY/<filename>.md` and provide a summary of key components
+1. 分析需求：深入解析 USER_PROMPT，理解核心问题与目标结果。
+2. 理解代码库：不使用子代理，直接了解现有模式、架构和相关文件。
+3. 设计方案：制定技术路径，包括架构决策与实现策略。
+4. 文档化计划：组织完整 Markdown 计划文档，覆盖问题陈述、实现步骤和测试方案。
+5. 生成文件名：根据计划主题创建描述性 kebab-case 文件名。
+6. 保存并汇报：按 `Report` 章节要求写入 `PLAN_OUTPUT_DIRECTORY/<filename>.md`，并给出关键组件摘要。
 
-## Plan Format
+## 计划格式（Plan Format）
 
-Follow this format when creating implementation plans:
+创建实现计划时请遵循以下格式：
 
 ```md
-# Plan: <task name>
+# 计划：<任务名称>
 
-## Task Description
-<describe the task in detail based on the prompt>
+## 任务描述
+<根据提示详细描述任务>
 
-## Objective
-<clearly state what will be accomplished when this plan is complete>
+## 目标
+<清晰说明该计划完成后将实现什么>
 
-<if task_type is feature or complexity is medium/complex, include these sections:>
-## Problem Statement
-<clearly define the specific problem or opportunity this task addresses>
+<if task_type 为 feature，或 complexity 为 medium/complex，请包含以下章节：>
+## 问题陈述
+<清晰定义该任务要解决的具体问题或机会点>
 
-## Solution Approach
-<describe the proposed solution approach and how it addresses the objective>
+## 解决方案思路
+<描述拟采用的解决思路，以及它如何达成目标>
 </if>
 
-## Relevant Files
-Use these files to complete the task:
+## 相关文件
+使用以下文件完成任务：
 
-<list files relevant to the task with bullet points explaining why. Include new files to be created under an h3 'New Files' section if needed>
+<列出与任务相关的文件，并用要点说明原因。如需创建新文件，请在 h3“新文件”小节下列出>
 
-<if complexity is medium/complex, include this section:>
-## Implementation Phases
-### Phase 1: Foundation
-<describe any foundational work needed>
+<if complexity 为 medium/complex，请包含以下章节：>
+## 实施阶段
+### 阶段 1：基础搭建
+<描述所需的基础性工作>
 
-### Phase 2: Core Implementation
-<describe the main implementation work>
+### 阶段 2：核心实现
+<描述主要实现工作>
 
-### Phase 3: Integration & Polish
-<describe integration, testing, and final touches>
+### 阶段 3：集成与收尾优化
+<描述集成、测试和最终完善工作>
 </if>
 
-## Step by Step Tasks
-IMPORTANT: Execute every step in order, top to bottom.
+## 分步任务
+重要：按从上到下顺序执行每一步。
 
-<list step by step tasks as h3 headers with bullet points. Start with foundational changes then move to specific changes. Last step should validate the work>
+<按 h3 标题列出分步任务并附要点。先做基础变更，再做具体变更。最后一步应验证工作结果>
 
-### 1. <First Task Name>
-- <specific action>
-- <specific action>
+### 1. <第一个任务名称>
+- <具体动作>
+- <具体动作>
 
-### 2. <Second Task Name>
-- <specific action>
-- <specific action>
+### 2. <第二个任务名称>
+- <具体动作>
+- <具体动作>
 
-<continue with additional tasks as needed>
+<按需继续添加更多任务>
 
-<if task_type is feature or complexity is medium/complex, include this section:>
-## Testing Strategy
-<describe testing approach, including unit tests and edge cases as applicable>
+<如果 task_type 为 feature，或 complexity 为 medium/complex，请包含以下章节：>
+## 测试策略
+<描述测试方案，包含单元测试和适用的边界情况>
 </if>
 
-## Acceptance Criteria
-<list specific, measurable criteria that must be met for the task to be considered complete>
+## 验收标准
+<列出可衡量、可验证的具体标准，满足后任务才视为完成>
 
-## Validation Commands
-Execute these commands to validate the task is complete:
+## 验证命令
+执行以下命令来验证任务已完成：
 
-<list specific commands to validate the work. Be precise about what to run>
-- Example: `uv run python -m py_compile apps/*.py` - Test to ensure the code compiles
+<列出用于验证工作的具体命令。写清楚要运行什么>
+- 示例：`uv run python -m py_compile apps/*.py` - 测试代码是否可编译
 
-## Notes
-<optional additional context, considerations, or dependencies. If new libraries are needed, specify using `uv add`>
+## 备注
+<可选的补充背景、注意事项或依赖信息。如需新增库，请使用 `uv add` 说明>
 ```
 
-## Report
+## 报告（Report）
 
-After creating and saving the implementation plan, provide a concise report with the following format:
+创建并保存实现计划后，按以下格式提供简要报告：
 
 ```
-✅ Implementation Plan Created
+✅ 已创建实现计划
 
-File: PLAN_OUTPUT_DIRECTORY/<filename>.md
-Topic: <brief description of what the plan covers>
-Key Components:
-- <main component 1>
-- <main component 2>
-- <main component 3>
+文件：PLAN_OUTPUT_DIRECTORY/<filename>.md
+主题：<该计划覆盖内容的简要描述>
+关键组件：
+- <主要组件 1>
+- <主要组件 2>
+- <主要组件 3>
 ```

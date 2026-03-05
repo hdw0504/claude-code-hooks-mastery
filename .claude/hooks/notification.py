@@ -6,6 +6,20 @@
 # ]
 # ///
 
+"""
+Notification Hook 脚本。
+
+功能概述：
+1. 读取 Notification 事件的 stdin JSON 输入并写入日志文件 `logs/notification.json`。
+2. 在启用 `--notify` 时，根据环境变量自动选择可用的 TTS 实现并播报提醒。
+3. 对常见异常采取静默降级策略，避免 Hook 失败影响 Claude 主流程。
+
+函数作用：
+- `get_tts_script_path`: 按优先级选择 ElevenLabs / OpenAI / pyttsx3 的 TTS 脚本。
+- `announce_notification`: 生成提醒文案并调用 TTS 子脚本进行播报。
+- `main`: 参数解析、输入读取、日志落盘，以及条件触发语音提醒。
+"""
+
 import argparse
 import json
 import os
@@ -23,8 +37,15 @@ except ImportError:
 
 def get_tts_script_path():
     """
-    Determine which TTS script to use based on available API keys.
-    Priority order: ElevenLabs > OpenAI > pyttsx3
+    根据当前环境变量选择可用的 TTS 脚本路径。
+
+    选择优先级：
+    1. ElevenLabs（`ELEVENLABS_API_KEY`）
+    2. OpenAI（`OPENAI_API_KEY`）
+    3. pyttsx3（本地离线，无需 API Key）
+
+    Returns:
+        str | None: 可执行脚本绝对路径；若均不可用则返回 None。
     """
     # Get current script directory and construct utils/tts path
     script_dir = Path(__file__).parent
@@ -51,7 +72,14 @@ def get_tts_script_path():
 
 
 def announce_notification():
-    """Announce that the agent needs user input."""
+    """
+    播报“需要用户输入”的通知。
+
+    行为说明：
+    - 如果配置了 `ENGINEER_NAME`，会以 30% 概率带姓名播报，减少提示语疲劳。
+    - 通过 `uv run <tts_script> <message>` 调用具体 TTS 实现。
+    - 任何 TTS 相关失败都会被吞掉，确保 Hook 不中断主流程。
+    """
     try:
         tts_script = get_tts_script_path()
         if not tts_script:
@@ -83,6 +111,15 @@ def announce_notification():
 
 
 def main():
+    """
+    Notification Hook 主入口。
+
+    执行流程：
+    1. 解析参数（是否启用 `--notify`）。
+    2. 从 stdin 读取 Hook 输入 JSON。
+    3. 追加写入 `logs/notification.json`。
+    4. 满足条件时触发 TTS 播报（过滤通用等待提示语）。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser()

@@ -1,3 +1,3 @@
-# List All Tools
+﻿# 列出所有工具（List All Tools）
 
-List all available tools detailed in your system prompt. Display them in bullet points. Display them in typescript function signature format and suffix the purpose of the tool. Double line break between each tool for readability.
+列出系统提示词中定义的全部可用工具，使用无序列表展示。每个工具以 TypeScript 函数签名格式展示，并在后缀补充该工具用途说明。为提高可读性，每个工具之间保留一个空行（双换行）。

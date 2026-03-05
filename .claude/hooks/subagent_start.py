@@ -6,6 +6,21 @@
 # ]
 # ///
 
+"""
+SubagentStart Hook 脚本。
+
+功能概述：
+1. 在子代理启动时记录事件日志与调试信息。
+2. 可选通过 TTS 播报“某类子代理已启动”。
+3. 对依赖缺失或子进程异常做静默处理，保证 Hook 稳定。
+
+函数作用：
+- `debug_log`: 追加写调试日志 `logs/subagent_debug.log`。
+- `get_tts_script_path`: 选择可用 TTS 脚本（ElevenLabs/OpenAI/pyttsx3）。
+- `announce_subagent_start`: 使用 TTS 播报子代理启动信息。
+- `main`: 参数解析、事件记录、调试日志与可选播报。
+"""
+
 import argparse
 import json
 import os
@@ -22,7 +37,7 @@ except ImportError:
 
 
 def debug_log(message: str) -> None:
-    """Write debug message to logs/subagent_debug.log"""
+    """写入子代理调试日志文件 `logs/subagent_debug.log`。"""
     try:
         log_dir = os.path.join(os.getcwd(), "logs")
         os.makedirs(log_dir, exist_ok=True)
@@ -36,8 +51,10 @@ def debug_log(message: str) -> None:
 
 def get_tts_script_path() -> str | None:
     """
-    Determine which TTS script to use based on available API keys.
-    Priority order: ElevenLabs > OpenAI > pyttsx3
+    根据可用能力选择 TTS 脚本。
+
+    Returns:
+        str | None: 脚本路径，若不可用返回 None。
     """
     # Get current script directory and construct utils/tts path
     script_dir = Path(__file__).parent
@@ -64,10 +81,11 @@ def get_tts_script_path() -> str | None:
 
 
 def announce_subagent_start(message: str = "Subagent Started") -> None:
-    """Announce subagent start using the best available TTS service.
+    """
+    通过 TTS 播报子代理启动消息。
 
     Args:
-        message: The message to announce via TTS
+        message: 要播报的提示文案。
     """
     try:
         tts_script = get_tts_script_path()
@@ -91,6 +109,14 @@ def announce_subagent_start(message: str = "Subagent Started") -> None:
 
 
 def main() -> None:
+    """
+    SubagentStart 事件主入口。
+
+    步骤：
+    1. 读取事件输入并写入 `subagent_start.json`；
+    2. 写调试日志（agent_id / agent_type）；
+    3. 根据 `--notify` 决定是否播报。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser(

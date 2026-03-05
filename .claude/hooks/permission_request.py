@@ -7,33 +7,27 @@
 # ///
 
 """
-PermissionRequest Hook
-======================
-Triggered when the user is shown a permission dialog.
+PermissionRequest Hook 脚本。
 
-This hook can:
-- Log all permission requests for auditing
-- Auto-allow specific patterns (e.g., read-only operations)
-- Deny permission requests based on security policies
-- Modify tool inputs before allowing
+功能概述：
+1. 在出现权限弹窗时，记录每一次权限请求，便于审计与追溯。
+2. 可选自动放行“只读/低风险”操作（Read/Glob/Grep/安全 Bash）。
+3. 在需要时返回结构化决策（allow/deny），由 Claude Code 执行对应行为。
 
-Input JSON includes:
-- session_id, transcript_path, cwd, permission_mode
-- hook_event_name: "PermissionRequest"
-- tool_name, tool_input, tool_use_id
+输入：
+- stdin 为 PermissionRequest 事件 JSON（含 tool_name/tool_input 等）。
 
-Output JSON for decision control:
-{
-  "hookSpecificOutput": {
-    "hookEventName": "PermissionRequest",
-    "decision": {
-      "behavior": "allow" | "deny",
-      "updatedInput": {...},  // optional for allow
-      "message": "...",       // optional for deny
-      "interrupt": false      // optional for deny
-    }
-  }
-}
+输出：
+- 默认不输出决策（交给用户确认）。
+- 在自动放行命中时输出 `hookSpecificOutput.decision`。
+
+函数作用：
+- `is_safe_bash_command`: 判断 Bash 命令是否属于预定义安全只读集合。
+- `should_auto_allow`: 基于工具类型与输入决定是否自动放行。
+- `get_auto_allow_reason`: 生成自动放行原因文本，便于日志排查。
+- `create_allow_response` / `create_deny_response`: 构建标准决策 JSON。
+- `log_permission_request`: 将原始请求持久化到日志。
+- `main`: 串联参数解析、日志、规则判断与决策输出。
 """
 
 import argparse
@@ -73,24 +67,24 @@ SAFE_BASH_COMMANDS = [
     r"^stat\b",
     r"^git\s+(status|log|diff|show|branch|tag)\b",
     r"^git\s+remote\s+-v\b",
-    r"^npm\s+(list|ls|outdated|view)\b",
+    r"^pnpm\s+(list|ls|outdated|view)\b",
     r"^pip\s+(list|show|freeze)\b",
     r"^uv\s+(pip\s+list|tree)\b",
     r"^python\s+--version\b",
     r"^node\s+--version\b",
-    r"^npm\s+--version\b",
+    r"^pnpm\s+--version\b",
 ]
 
 
 def is_safe_bash_command(command: str) -> bool:
     """
-    Check if a bash command is safe (read-only).
+    判断 Bash 命令是否属于“只读且低风险”命令。
 
     Args:
-        command: The bash command to check
+        command: 待检查的命令字符串。
 
     Returns:
-        True if the command is considered safe/read-only
+        bool: True 表示命中安全规则，可视为只读操作。
     """
     if not command:
         return False
@@ -108,14 +102,14 @@ def is_safe_bash_command(command: str) -> bool:
 
 def should_auto_allow(tool_name: str, tool_input: dict) -> bool:
     """
-    Determine if a tool call should be auto-allowed based on read-only patterns.
+    判断本次工具调用是否应自动放行。
 
     Args:
-        tool_name: Name of the tool being called
-        tool_input: The tool's input parameters
+        tool_name: 本次调用的工具名。
+        tool_input: 工具输入参数。
 
     Returns:
-        True if the tool call should be auto-allowed
+        bool: True 表示命中自动放行规则。
     """
     if tool_name in READ_ONLY_PATTERNS:
         check_func = READ_ONLY_PATTERNS[tool_name]
@@ -126,14 +120,14 @@ def should_auto_allow(tool_name: str, tool_input: dict) -> bool:
 
 def get_auto_allow_reason(tool_name: str, tool_input: dict) -> str:
     """
-    Get a reason string for why a tool was auto-allowed.
+    生成自动放行原因说明，供日志或调试使用。
 
     Args:
-        tool_name: Name of the tool being called
-        tool_input: The tool's input parameters
+        tool_name: 本次调用的工具名。
+        tool_input: 工具输入参数。
 
     Returns:
-        Human-readable reason for auto-allowing
+        str: 可读性较好的放行原因文本。
     """
     if tool_name == "Read":
         file_path = tool_input.get("file_path", "unknown")
@@ -153,14 +147,14 @@ def get_auto_allow_reason(tool_name: str, tool_input: dict) -> str:
 
 def create_allow_response(updated_input: dict | None = None, reason: str | None = None) -> dict:
     """
-    Create a JSON response to allow a permission request.
+    构建“允许执行”的标准 Hook 响应 JSON。
 
     Args:
-        updated_input: Optional modified tool input
-        reason: Optional reason for allowing (for logging)
+        updated_input: 可选，放行前覆盖工具输入。
+        reason: 可选，放行原因（当前主要用于调用方日志）。
 
     Returns:
-        JSON-serializable response dict
+        dict: 可直接 `json.dumps` 的响应对象。
     """
     decision = {"behavior": "allow"}
 
@@ -177,14 +171,14 @@ def create_allow_response(updated_input: dict | None = None, reason: str | None 
 
 def create_deny_response(message: str, interrupt: bool = False) -> dict:
     """
-    Create a JSON response to deny a permission request.
+    构建“拒绝执行”的标准 Hook 响应 JSON。
 
     Args:
-        message: Message explaining why permission was denied
-        interrupt: Whether to stop Claude after denying
+        message: 拒绝原因。
+        interrupt: 是否中断 Claude 当前流程。
 
     Returns:
-        JSON-serializable response dict
+        dict: 可直接 `json.dumps` 的响应对象。
     """
     return {
         "hookSpecificOutput": {
@@ -200,11 +194,11 @@ def create_deny_response(message: str, interrupt: bool = False) -> dict:
 
 def log_permission_request(input_data: dict, log_dir: Path):
     """
-    Log the permission request to a JSON file.
+    将权限请求写入日志文件。
 
     Args:
-        input_data: The input data from the hook
-        log_dir: Path to the logs directory
+        input_data: Hook 输入原始数据。
+        log_dir: 日志目录路径对象。
     """
     log_path = log_dir / "permission_request.json"
 
@@ -227,6 +221,15 @@ def log_permission_request(input_data: dict, log_dir: Path):
 
 
 def main():
+    """
+    PermissionRequest Hook 主入口。
+
+    核心流程：
+    1. 解析命令行参数（`--auto-allow` / `--log-only`）。
+    2. 读取并校验 PermissionRequest 事件输入。
+    3. 先落日志，再决定是否输出 allow 决策。
+    4. 若未命中规则则返回 0，交由 Claude 默认权限流程处理。
+    """
     try:
         # Parse command line arguments
         parser = argparse.ArgumentParser(
